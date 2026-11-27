@@ -965,6 +965,60 @@ details.mcalc p{margin:6px 0 0}
 .mfuentes th{text-align:left;font-weight:700;padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
 .mfuentes th small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
 .mfuentes td{text-align:right;white-space:nowrap;padding:7px 0;border-top:1px solid var(--line);font-weight:800;color:#ffd166;vertical-align:top}
+/* ---------- Gráficas ---------- */
+.gr{display:flex;flex-direction:column;gap:16px;min-width:0;color:#e8ecff}
+.gr *{box-sizing:border-box;min-width:0}
+.gr-tit h2{margin:0 0 4px;font-size:clamp(22px,3vw,28px);font-weight:800}
+.gr-tit p{margin:0;color:#9aa3c7;max-width:70ch}
+.gr-card{background:#111a38;border:1px solid #24305e;border-radius:16px;overflow:hidden}
+.gr-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid #24305e}
+.gr-bar2{justify-content:space-between}.gr-bar2 h3{margin:0;font-size:18px;font-weight:800}
+.gr-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 300px}
+.gr-chip,.gr-seg button{font:600 14px Figtree,system-ui,sans-serif;color:#e8ecff;background:#16214a;border:1px solid #24305e;border-radius:10px;padding:0 12px;min-height:40px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:7px;flex:none}
+.gr-chip.otro{opacity:.7}
+.gr-chip i{width:9px;height:9px;display:inline-block}
+.gr-chip[aria-pressed=true],.gr-seg button[aria-pressed=true]{background:#e8ecff;color:#0a0f24;border-color:#e8ecff;opacity:1}
+.gr button:focus-visible,.gr tr:focus-visible{outline:3px solid #f6c453;outline-offset:2px}
+.gr-seg{display:flex;gap:4px;flex-wrap:wrap}.gr-seg button{min-height:36px;padding:0 10px;font-size:13px}
+.gr-head{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:flex-end;padding:14px 18px 2px}
+.gr-nm{font-weight:800;font-size:20px}.gr-sub{color:#9aa3c7;font-size:13px}
+.gr-big{font:600 clamp(24px,3.2vw,32px) "IBM Plex Mono",ui-monospace,monospace}
+.gr-cam{font:500 14px "IBM Plex Mono",ui-monospace,monospace;padding-bottom:5px}
+.gr .up{color:#4fd1b5}.gr .dn{color:#ff7a6b}
+.gr-leg{display:flex;flex-wrap:wrap;gap:4px 16px;padding:6px 18px;font-size:13px;color:#9aa3c7}
+.gr-leg b{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-right:6px}
+.gr-leg label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.gr-leg input{accent-color:#4fd1b5;width:16px;height:16px}
+.gr-fig{position:relative;height:min(420px,58vw);min-height:280px;margin:0 6px}
+.gr-fig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}
+.gr-tip{position:absolute;pointer-events:none;background:#0a0f24ee;border:1px solid #24305e;border-radius:10px;padding:7px 10px;font:12.5px/1.45 "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap;display:none;z-index:2}
+.gr-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#9aa3c7}
+.gr-msg[hidden]{display:none}
+.gr-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid #24305e;margin-top:6px}
+.gr-stats div{padding:12px 18px;border-right:1px solid #24305e}.gr-stats div:last-child{border-right:0}
+.gr-stats small,.gr-sum small{display:block;color:#9aa3c7;font-size:13px}
+.gr-stats strong{font:600 17px "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.gr-vec{display:flex;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid #24305e;font-size:15px}
+.gr-vec canvas{width:44px;height:52px;image-rendering:pixelated;flex:none;background:#16214a;border-radius:8px}
+.gr-vec b{display:block;font:12px Bungee,Figtree,sans-serif;color:#f6c453;margin-bottom:3px;letter-spacing:.03em}
+.gr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.gr-sum div{background:#111a38;border:1px solid #24305e;border-radius:14px;padding:14px 16px}
+.gr-sum strong{font:600 clamp(20px,2.4vw,26px) "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.gr-sum p{margin:2px 0 0;font-size:13px;color:#9aa3c7}
+.gr-scroll{overflow-x:auto}
+.gr-tab{border-collapse:collapse;width:100%;font-size:14px}
+.gr-tab th{font-size:12.5px;color:#9aa3c7;font-weight:600;text-align:right;padding:0;border-bottom:1px solid #24305e;white-space:nowrap}
+.gr-tab th button{all:unset;cursor:pointer;display:block;padding:10px 12px}
+.gr-tab th:first-child{text-align:left}
+.gr-tab td{padding:10px 12px;border-bottom:1px solid #24305e;text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.gr-tab td:first-child{text-align:left;font-family:Figtree,system-ui,sans-serif}
+.gr-tab tbody tr[data-gk]{cursor:pointer}
+.gr-tab tbody tr:hover,.gr-tab tbody tr.sel{background:#16214a}
+.gr-tab .k{font-weight:700}.gr-tab .n{display:block;color:#9aa3c7;font-size:12px}
+.gr-tab .dot{display:inline-block;width:9px;height:9px;margin-right:7px}
+.gr-tab tfoot td{font-weight:700;border-bottom:0;border-top:2px solid #e8ecff}
+.gr-nota{color:#9aa3c7;font-size:13px;margin:0;max-width:85ch}
+@media(max-width:600px){.gr-stats div{border-right:0;border-bottom:1px solid #24305e}.gr-fig{height:300px}}
 </style>
 </head>
 <body>
@@ -7120,6 +7174,244 @@ window.LAB = (() => {
   return { on, entrar, salir, api, panel, inicio, guardar, CLAVE };
 })();
 
+// ===================== GRÁFICAS: la marea de cada activo y la ganancia de todo el tiempo =====================
+// Servidor: 'grafica' (5 años de precios diarios en pesos, de Yahoo; el de hoy de GOOGLEFINANCE) y 'ganancias'
+// (no realizada + cosechada + dividendos, con la bitácora de aportaciones). En la demo los datos se inventan.
+window.GRAF = (() => {
+  const VEC = { ACCIONES: 'Chela', FIBRAS: 'Don Ramiro', BITCOIN: 'Lupita', RENTA_FIJA: 'El Inge Tacho' };
+  const RANGOS = [['1M', 21], ['3M', 63], ['6M', 126], ['1A', 252], ['3A', 756], ['5A', 99999]];
+  const f$ = (v, d = 2) => (v < 0 ? '-' : '') + '$' + Math.abs(v).toLocaleString('es-MX', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const dec = v => v < 100 ? 2 : 0;
+  const pc = v => v == null || !isFinite(v) ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+  const cl = v => v >= 0 ? 'up' : 'dn';
+  const sg = v => (v >= 0 ? '+' : '') + f$(v);
+  const tit = v => (+v || 0).toLocaleString('es-MX', { maximumFractionDigits: 4 });
+  let box = null, ui = null, sel = null, rango = 252, tipo = 'marea', filtro = 'TODOS', orden = ['valor', -1], hover = null, geo = null;
+  let filas = null, filasDe = '', cargando = false, error = '';
+  const series = {};
+  try { const g = JSON.parse(localStorage.getItem('cm_graf') || '{}'); if (g.r) rango = g.r; if (g.t) tipo = g.t; if (g.k) sel = g.k; } catch (_) {}
+  const guardar = () => { try { localStorage.setItem('cm_graf', JSON.stringify({ k: sel, r: rango, t: tipo })); } catch (_) {} };
+
+  /* ---------- datos de la demo ---------- */
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const gauss = r => Math.sqrt(-2 * Math.log(r() + 1e-12)) * Math.cos(2 * Math.PI * r());
+  const hash = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) | 0, 7);
+  function fechasHab(n) { const out = [], d = new Date(); d.setHours(12); while (out.length < n) { if (d.getDay() % 6) out.unshift(d.toISOString().slice(0, 10)); d.setDate(d.getDate() - 1); } return out; }
+  function serieDemo(it) {
+    const n = 1260, r = rng(hash(it.activo)), vol = it.key === 'BITCOIN' ? .55 : it.key === 'FIBRAS' ? .22 : .17, mu = it.key === 'BITCOIN' ? .3 : .07, dt = 1 / 252;
+    let x = 1; const c = []; for (let i = 0; i < n; i++) { x *= Math.exp((mu - vol * vol / 2) * dt + vol * Math.sqrt(dt) * gauss(r)); c.push(x); }
+    const p = +it.precio_mxn || (it.pos && +it.pos.precio_promedio) || 100, k = p / c[n - 1], d = fechasHab(n), S = { d, o: [], h: [], l: [], c: [] };
+    c.forEach((v, i) => { const cl = v * k, op = i ? c[i - 1] * k : cl, w = vol * Math.sqrt(dt) * cl * .6;
+      S.o.push(op); S.h.push(Math.max(op, cl) + Math.abs(gauss(r)) * w); S.l.push(Math.min(op, cl) - Math.abs(gauss(r)) * w); S.c.push(cl); });
+    return S;
+  }
+  function filasDemo() {
+    return model.items.filter(i => i.key !== 'RENTA_FIJA' && i.pos && +i.pos.titulos > 0).map(i => {
+      const S = series[i.activo] || (series[i.activo] = serieDemo(i)), n = S.d.length, t = +i.pos.titulos, prom = +i.pos.precio_promedio || S.c[n - 400];
+      const partes = [.5, .3, .2], movs = partes.map((p, j) => { const k = n - 1 - [700, 330, 60][j]; return [S.d[k], Math.max(+(t * p).toFixed(4), 0), S.c[k]]; });
+      const precio = +i.precio_mxn || S.c[n - 1], valor = t * precio, costo = t * prom, div = i.key === 'FIBRAS' ? costo * .12 : i.key === 'ACCIONES' ? costo * .03 : 0;
+      return { activo: i.activo, clase: i.key, titulos: t, prom, precio, valor, costo, puesto: costo, no_realizada: valor - costo, cosechada: 0, dividendos: div,
+        total: valor - costo + div, total_pct: costo ? (valor - costo + div) / costo * 100 : null, movs };
+    }).sort((a, b) => b.valor - a.valor);
+  }
+
+  /* ---------- carga ---------- */
+  const llaveDatos = () => (raw && (raw.actualizado || '')) + '|' + ((raw && raw.posiciones) || []).length;
+  async function cargarFilas() {
+    if (DEMO) { filas = filasDemo(); filasDe = llaveDatos(); return; }
+    if (cargando) return; cargando = true; error = '';
+    try { const r = await api('ganancias'); filas = (r.filas || []).map(f => ({ ...f, clase: classKey(f.clase), prom: +f.prom, precio: +f.precio })); filasDe = llaveDatos(); }
+    catch (e) { error = e.message || 'No se pudo cargar.'; filas = filas || []; }
+    cargando = false;
+  }
+  async function cargarSerie(a) {
+    if (series[a]) return series[a];
+    if (DEMO) { const it = model.items.find(x => x.activo === a); return series[a] = serieDemo(it || { activo: a, key: 'ACCIONES' }); }
+    try { const r = await api('grafica', { activo: a }); return series[a] = r.sin ? { sin: r.sin } : { d: r.d, o: r.o, h: r.h, l: r.l, c: r.c, fecha: r.fecha }; }
+    catch (e) { return { sin: e.message || 'No se pudo cargar la gráfica.' }; }
+  }
+
+  /* ---------- estructura ---------- */
+  function armar() {
+    box.innerHTML = `<div class="gr">
+      <div class="gr-tit"><h2>Gráficas de tu ciudad</h2><p>La marea del precio de cada activo, tu costo promedio como cimiento dorado y cada aportación marcada. Precios diarios en pesos.</p></div>
+      <section class="gr-card">
+        <div class="gr-bar"><div class="gr-chips" id="grChips" role="group" aria-label="Activo"></div>
+          <div class="gr-seg" id="grRangos" role="group" aria-label="Periodo">${RANGOS.map(([l, n]) => `<button type="button" data-gr="${n}">${l}</button>`).join('')}</div>
+          <div class="gr-seg" id="grTipo" role="group" aria-label="Tipo de gráfica"><button type="button" data-grt="marea">Marea</button><button type="button" data-grt="velas">Velas</button></div></div>
+        <div class="gr-head"><div><div class="gr-nm" id="grNm"></div><div class="gr-sub" id="grSub"></div></div><div class="gr-big" id="grPrecio"></div><div class="gr-cam" id="grCambio"></div></div>
+        <div class="gr-leg"><span><b style="background:#f6c453"></b>Tu costo promedio</span><span><b style="background:#f6c453;width:9px;height:9px"></b>Tus aportaciones</span><span><b style="background:#ff7a6b;width:9px;height:9px"></b>Cosechas</span>
+          <label><input type="checkbox" id="grMm50">Promedio 50 días</label><label><input type="checkbox" id="grMm200">Promedio 200 días</label></div>
+        <div class="gr-fig" id="grFig"><canvas id="grCv"></canvas><div class="gr-tip" id="grTip"></div><div class="gr-msg" id="grMsg" hidden></div></div>
+        <div class="gr-stats" id="grStats"></div>
+        <div class="gr-vec"><canvas id="grCara" width="32" height="38"></canvas><div><b id="grQuien"></b><span id="grDice"></span></div></div>
+      </section>
+      <div class="gr-sum" id="grSum"></div>
+      <section class="gr-card"><div class="gr-bar gr-bar2"><h3>Ganancia de todo el tiempo</h3><div class="gr-seg" id="grFiltro" role="group" aria-label="Barrio"></div></div>
+        <div class="gr-scroll"><table class="gr-tab" id="grTab"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></section>
+      <p class="gr-nota" id="grNota"></p></div>`;
+    ui = id => document.getElementById(id);
+    const cv = ui('grCv');
+    const mover = e => { if (!geo) return; const r = cv.getBoundingClientRect(), i = Math.round((e.clientX - r.left - geo.L) / geo.cw * geo.n - .5);
+      if (i < 0 || i >= geo.n) { salir(); return; } hover = i; dibujar(); const tp = ui('grTip'); tp.innerHTML = tipTxt(i); tp.hidden = false; tp.style.display = 'block';
+      const tx = geo.X(i) + 14, w = tp.offsetWidth; tp.style.left = (tx + w > geo.W - 8 ? geo.X(i) - w - 14 : tx) + 'px'; tp.style.top = '10px'; };
+    const salir = () => { hover = null; const tp = ui('grTip'); if (tp) tp.style.display = 'none'; dibujar(); };
+    cv.addEventListener('pointermove', mover); cv.addEventListener('pointerdown', mover); cv.addEventListener('pointerleave', salir);
+    new ResizeObserver(() => dibujar()).observe(ui('grFig'));
+    ['grMm50', 'grMm200'].forEach(id => ui(id).addEventListener('change', () => dibujar()));
+    box.addEventListener('keydown', e => { const r = e.target.closest('tr[data-gk]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button, tr[data-gk]'); if (!b || !box.contains(b)) return;
+      if (b.dataset.gk) { elegir(b.dataset.gk); if (b.tagName === 'TR') ui('grFig').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else if (b.dataset.gr) { rango = +b.dataset.gr; guardar(); cabecera(); dibujar(); marcar(); }
+      else if (b.dataset.grt) { tipo = b.dataset.grt; guardar(); dibujar(); marcar(); }
+      else if (b.dataset.grf) { filtro = b.dataset.grf; tabla(); marcar(); }
+      else if (b.dataset.gro) { const c = b.dataset.gro; orden = [c, orden[0] === c ? -orden[1] : -1]; tabla(); }
+    });
+  }
+  function marcar() {
+    box.querySelectorAll('[data-gr]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.gr === rango));
+    box.querySelectorAll('[data-grt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.grt === tipo));
+    box.querySelectorAll('[data-grf]').forEach(b => b.setAttribute('aria-pressed', b.dataset.grf === filtro));
+    box.querySelectorAll('.gr-chips [data-gk]').forEach(b => b.setAttribute('aria-pressed', b.dataset.gk === sel));
+  }
+
+  /* ---------- gráfica ---------- */
+  const fila = () => (filas || []).find(f => f.activo === sel);
+  const serie = () => series[sel];
+  function dibujar() {
+    if (!ui || !ui('grCv')) return;
+    const cv = ui('grCv'), fig = ui('grFig'), ctx = cv.getContext('2d'), S = serie(), F = fila(), msg = ui('grMsg');
+    const dpr = devicePixelRatio || 1, W = fig.clientWidth, H = fig.clientHeight; if (!W) return;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); geo = null;
+    if (!S || S.sin || !S.c || !S.c.length) { msg.hidden = false; msg.textContent = !S ? 'Cargando la marea…' : S.sin || 'Sin datos.'; return; }
+    msg.hidden = true;
+    const N = S.c.length, n = Math.min(rango, N), s0 = N - n, idx = [...Array(n).keys()].map(i => s0 + i);
+    const prom = F && F.prom > 0 ? F.prom : null;
+    const L = 8, R = W < 520 ? 60 : 78, T = 14, B = 28, cw = W - L - R, ch = H - T - B;
+    let lo = Math.min(...idx.map(i => S.l[i])), hi = Math.max(...idx.map(i => S.h[i]));
+    if (prom) { lo = Math.min(lo, prom); hi = Math.max(hi, prom); }
+    const pad = (hi - lo) * .08 || hi * .05; lo -= pad; hi += pad;
+    const X = i => L + (i + .5) * cw / n, Y = v => T + (hi - v) / (hi - lo) * ch, PX = 3, q = v => Math.round(v / PX) * PX;
+    geo = { n, s0, X, L, cw, W };
+    ctx.font = '11.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+    for (let k = 0; k <= 4; k++) { const v = lo + (hi - lo) * k / 4, y = Y(v); ctx.fillStyle = 'rgba(120,140,220,.14)'; ctx.fillRect(L, Math.round(y), cw, 1); ctx.fillStyle = '#9aa3c7'; ctx.fillText(f$(v, dec(v)), L + cw + 8, y); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    const pasos = W < 520 ? 3 : 6, M = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+    for (let k = 0; k <= pasos; k++) { const i = Math.min(n - 1, Math.round(k * (n - 1) / pasos)), f = S.d[s0 + i], m = M[+f.slice(5, 7) - 1];
+      ctx.fillStyle = '#9aa3c7'; ctx.fillText(n > 300 ? m + ' ' + f.slice(2, 4) : +f.slice(8, 10) + ' ' + m, Math.min(Math.max(X(i), L + 26), L + cw - 26), H - B + 9); }
+    if (tipo === 'marea') {
+      const g = ctx.createLinearGradient(0, T, 0, T + ch); g.addColorStop(0, 'rgba(79,209,181,.55)'); g.addColorStop(1, 'rgba(79,209,181,.03)');
+      for (let x = L; x < L + cw; x += PX) { const i = Math.min(n - 1, Math.floor((x - L) / cw * n)), y = q(Y(S.c[s0 + i]));
+        ctx.fillStyle = g; ctx.fillRect(x, y, PX, T + ch - y); ctx.fillStyle = '#9ff5df'; ctx.fillRect(x, y, PX, PX); }
+      ctx.fillStyle = 'rgba(232,236,255,.3)'; for (let x = L; x < L + cw; x += PX * 7) { const i = Math.min(n - 1, Math.floor((x - L) / cw * n)); ctx.fillRect(x, q(Y(S.c[s0 + i])) + PX * 2, PX * 2, PX); }
+    } else {
+      const bw = Math.max(1, Math.floor(cw / n * .7));
+      idx.forEach((k, i) => { const up = S.c[k] >= S.o[k], x = Math.round(X(i)); ctx.fillStyle = up ? '#4fd1b5' : '#ff7a6b';
+        ctx.fillRect(x, Y(S.h[k]), 1, Math.max(1, Y(S.l[k]) - Y(S.h[k]))); const a = Y(Math.max(S.o[k], S.c[k])), b = Y(Math.min(S.o[k], S.c[k])); ctx.fillRect(x - Math.floor(bw / 2), a, bw, Math.max(1, b - a)); });
+    }
+    [['grMm50', 50, '#7cc4ff'], ['grMm200', 200, '#f78fd0']].forEach(([id, p, c]) => { if (!ui(id).checked || N < p) return;
+      const acc = [0]; S.c.forEach(v => acc.push(acc[acc.length - 1] + v));
+      ctx.strokeStyle = c; ctx.lineWidth = 1.6; ctx.beginPath(); let on = false;
+      for (let k = Math.max(s0, p - 1); k < N; k++) { const x = X(k - s0), y = Y((acc[k + 1] - acc[k + 1 - p]) / p); on ? ctx.lineTo(x, y) : ctx.moveTo(x, y); on = true; }
+      ctx.stroke(); });
+    if (prom) {
+      const yc = Math.round(Y(prom)); ctx.fillStyle = '#f6c453'; for (let x = L; x < L + cw; x += 10) ctx.fillRect(x, yc, 6, 2);
+      const et = 'Tu costo ' + f$(prom, dec(prom)); ctx.font = '700 11.5px "IBM Plex Mono", ui-monospace, monospace'; const tw = ctx.measureText(et).width + 12, ey = yc < T + 22 ? yc + 6 : yc - 22;
+      ctx.fillStyle = '#f6c453'; ctx.fillRect(L + 6, ey, tw, 17); ctx.fillStyle = '#0a0f24'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(et, L + 12, ey + 9);
+    }
+    const pos = new Map(S.d.map((d, i) => [d, i]));
+    const cerca = f => { if (pos.has(f)) return pos.get(f); let i = S.d.findIndex(d => d >= f); return i < 0 ? null : i; };
+    ((F && F.movs) || []).forEach(m => { const k = cerca(String(m[0]).slice(0, 10)); if (k == null || k < s0) return;
+      const x = Math.round(X(k - s0)), y = Math.round(Y(S.c[k])), cos = m[1] < 0;
+      ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 6, y - 6, 12, 12); ctx.fillStyle = cos ? '#ff7a6b' : '#f6c453'; ctx.fillRect(x - 4, y - 4, 8, 8);
+      if (!cos) { ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 1, y - 3, 2, 6); ctx.fillRect(x - 3, y - 1, 6, 2); } });
+    const ult = S.c[N - 1], yl = Y(ult); ctx.fillStyle = '#e8ecff'; ctx.fillRect(L + cw + 2, yl - 9, R - 4, 18); ctx.fillStyle = '#0a0f24';
+    ctx.font = '700 11.5px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(f$(ult, dec(ult)), L + cw + 6, yl);
+    if (hover != null && hover < n) { const k = s0 + hover, x = Math.round(X(hover)); ctx.fillStyle = 'rgba(232,236,255,.5)'; ctx.fillRect(x, T, 1, ch); ctx.fillStyle = '#e8ecff'; ctx.fillRect(x - 3, Math.round(Y(S.c[k])) - 3, 6, 6); }
+  }
+  function tipTxt(i) {
+    const S = serie(), k = geo.s0 + i, F = fila(), d = new Date(S.d[k] + 'T12:00:00');
+    const vs = F && F.prom > 0 ? (S.c[k] / F.prom - 1) * 100 : null, m = ((F && F.movs) || []).find(x => String(x[0]).slice(0, 10) === S.d[k]);
+    return `${esc(d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))}<br>Cierre <b>${f$(S.c[k])}</b><br>Máx ${f$(S.h[k])} · Mín ${f$(S.l[k])}`
+      + (vs != null ? `<br>vs tu costo <b class="${cl(vs)}">${pc(vs)}</b>` : '') + (m ? `<br><span style="color:${m[1] < 0 ? '#ff7a6b' : '#f6c453'}">${m[1] < 0 ? 'Cosechaste' : 'Aportaste'} ${tit(Math.abs(m[1]))} títulos</span>` : '');
+  }
+
+  /* ---------- cabecera, vecino, resumen y tabla ---------- */
+  function cabecera() {
+    const S = serie(), F = fila(), it = model.items.find(i => i.activo === sel) || {}, k = F ? F.clase : it.key || 'ACCIONES';
+    ui('grNm').textContent = sel || '';
+    ui('grSub').textContent = `${(it.descripcion || '').slice(0, 60)}${it.descripcion ? ' · ' : ''}Barrio de ${(CLS[k] || {}).scene || ''} · precios en pesos`;
+    let precio = F ? F.precio : +it.precio_mxn || 0, ch = null, hoy = +it.cambio_dia || 0;
+    if (S && S.c && S.c.length) { precio = S.c[S.c.length - 1]; const n = Math.min(rango, S.c.length); ch = (precio / S.c[S.c.length - n] - 1) * 100; }
+    ui('grPrecio').textContent = precio ? f$(precio) : '—';
+    const l = RANGOS.find(r => r[1] === rango)[0];
+    ui('grCambio').innerHTML = `<span class="${cl(hoy)}">${pc(hoy)} hoy</span>${ch != null ? ` · <span class="${cl(ch)}">${pc(ch)} en ${l}</span>` : ''}`;
+    const st = F ? [['Tus títulos', tit(F.titulos)], ['Costo promedio', f$(F.prom)], ['Vale hoy', f$(F.valor)], ['Ganancia total', `<span class="${cl(F.total)}">${sg(F.total)}</span>`], ['Sobre lo invertido', `<span class="${cl(F.total)}">${pc(F.total_pct)}</span>`]] : [['Tus títulos', '0']];
+    ui('grStats').innerHTML = st.map(([a, b]) => `<div><small>${a}</small><strong>${b}</strong></div>`).join('');
+    // el vecino del barrio comenta (nunca dice qué hacer con el dinero)
+    const vs = F && F.prom > 0 ? (precio / F.prom - 1) * 100 : null, a = vs == null ? 0 : Math.abs(vs).toFixed(1);
+    const t = { ACCIONES: vs == null ? 'Aquí ves cómo se mueve la fábrica. Cuando la tengas, te marco tus cimientos.' : vs >= 0 ? `El precio de hoy va ${a}% arriba de tus cimientos. La marea sube y baja; tu fábrica sigue trabajando.` : `Hoy el precio está ${a}% abajo de tu costo. Las fábricas no cierran por un mal mes.`,
+      FIBRAS: F && F.dividendos > 0 ? `La marea se mueve, pero las rentas llegan cada trimestre, mijo: ya cobraste ${f$(F.dividendos, 0)}.` : 'Las rentas llegan cada trimestre aunque la marea se mueva. Paciencia, mijo.',
+      BITCOIN: ch != null && Math.abs(ch) > 20 ? `¡${pc(ch)} en este periodo! ¡KABUM! Por eso es mecha corta: solo la pizca de tu plan.` : `Movimiento de ${pc(ch || 0)}. Para mi gusto le faltan explosiones.`,
+      RENTA_FIJA: 'La renta fija no tiene marea: crece con su tasa todos los días.' }[k] || '';
+    const e = vs == null ? 'feliz' : k === 'BITCOIN' ? 'euforia' : vs >= 0 ? 'orgulloso' : 'preocupado';
+    ui('grQuien').textContent = (VEC[k] || '').toUpperCase(); ui('grDice').textContent = t;
+    try { const g = ui('grCara').getContext('2d'); g.clearRect(0, 0, 32, 38); if (window.VECINOS && VECINOS.cara) VECINOS.cara(k, e, 1.2, g); } catch (_) {}
+  }
+  function chips() {
+    const lista = (filas || []).map(f => f.activo);
+    model.items.filter(i => i.key !== 'RENTA_FIJA' && !i.retirado && lista.indexOf(i.activo) < 0).forEach(i => lista.push(i.activo));
+    ui('grChips').innerHTML = lista.map(a => { const it = model.items.find(i => i.activo === a) || {}, f = (filas || []).find(x => x.activo === a), k = f ? f.clase : it.key;
+      return `<button type="button" class="gr-chip${f ? '' : ' otro'}" data-gk="${esc(a)}"><i style="background:${(CLS[k] || {}).color || '#888'}"></i>${esc(a)}</button>`; }).join('');
+    const ks = [...new Set((filas || []).map(f => f.clase))];
+    ui('grFiltro').innerHTML = [['TODOS', 'Todos'], ...ks.map(k => [k, (CLS[k] || {}).scene || k])].map(([k, l]) => `<button type="button" data-grf="${k}">${esc(l)}</button>`).join('');
+  }
+  function resumen() {
+    const F = filas || [], S = k => F.reduce((s, f) => s + (+f[k] || 0), 0), tot = S('total'), puesto = S('puesto');
+    if (!F.length) { ui('grSum').innerHTML = ''; return; }
+    const it = [['Has puesto en total', f$(S('puesto'), 0), 'en tus fábricas, inmuebles y oro virtual'], ['Vale hoy', f$(S('valor'), 0), 'lo que tienes en esos barrios'],
+      ['Ganancia de todo el tiempo', `<span class="${cl(tot)}">${(tot >= 0 ? '+' : '') + f$(tot, 0)}</span>`, `<span class="${cl(tot)}">${pc(puesto ? tot / puesto * 100 : null)}</span> sobre lo que has puesto`], ['Dividendos y rentas cobrados', '+' + f$(S('dividendos'), 0), 'dinero que te pagaron por quedarte']];
+    ui('grSum').innerHTML = it.map(([a, b, c]) => `<div><small>${a}</small><strong>${b}</strong><p>${c}</p></div>`).join('');
+  }
+  const COLS = [['activo', 'Activo'], ['titulos', 'Títulos'], ['prom', 'Costo prom.'], ['precio', 'Precio hoy'], ['valor', 'Vale hoy'], ['no_realizada', 'No realizada'], ['cosechada', 'Cosechada'], ['dividendos', 'Dividendos y rentas'], ['total', 'Ganancia total'], ['total_pct', '%']];
+  function tabla() {
+    const t = ui('grTab'); if (!t) return;
+    const rows = (filas || []).filter(f => filtro === 'TODOS' || f.clase === filtro).sort((x, y) => { const [c, s] = orden; return (typeof x[c] === 'string' ? x[c].localeCompare(y[c]) : (+x[c] || 0) - (+y[c] || 0)) * s; });
+    t.tHead.innerHTML = '<tr>' + COLS.map(([c, l]) => `<th><button type="button" data-gro="${c}">${l}${orden[0] === c ? (orden[1] < 0 ? ' ▾' : ' ▴') : ''}</button></th>`).join('') + '</tr>';
+    t.tBodies[0].innerHTML = rows.length ? rows.map(f => { const it = model.items.find(i => i.activo === f.activo) || {};
+      return `<tr data-gk="${esc(f.activo)}" class="${f.activo === sel ? 'sel' : ''}" tabindex="0"><td><span class="dot" style="background:${(CLS[f.clase] || {}).color || '#888'}"></span><span class="k">${esc(f.activo)}</span><span class="n">${esc((it.descripcion || '').slice(0, 34))}</span></td>
+      <td>${tit(f.titulos)}</td><td>${f$(f.prom)}</td><td>${f$(f.precio)}</td><td>${f$(f.valor)}</td><td class="${cl(f.no_realizada)}">${sg(f.no_realizada)}</td>
+      <td class="${f.cosechada ? cl(f.cosechada) : ''}">${f.cosechada ? sg(f.cosechada) : '—'}</td><td>${f.dividendos ? '+' + f$(f.dividendos) : '—'}</td>
+      <td class="${cl(f.total)}"><b>${sg(f.total)}</b></td><td class="${cl(f.total)}">${pc(f.total_pct)}</td></tr>`; }).join('')
+      : `<tr><td colspan="10" style="text-align:left;font-family:inherit;white-space:normal">${error ? esc(error) : cargando ? 'Cargando…' : 'Todavía no tienes activos con títulos. Registra el primero en la Tesorería.'}</td></tr>`;
+    const S = k => rows.reduce((s, f) => s + (+f[k] || 0), 0), tot = S('total'), p = S('puesto');
+    t.tFoot.innerHTML = rows.length > 1 ? `<tr><td>Total</td><td></td><td></td><td></td><td>${f$(S('valor'))}</td><td class="${cl(S('no_realizada'))}">${sg(S('no_realizada'))}</td><td>${sg(S('cosechada'))}</td><td>+${f$(S('dividendos'))}</td><td class="${cl(tot)}">${sg(tot)}</td><td class="${cl(tot)}">${pc(p ? tot / p * 100 : null)}</td></tr>` : '';
+  }
+  function nota() {
+    const S = serie();
+    ui('grNota').textContent = 'Ganancia total = lo que vale hoy menos tu costo (no realizada) + lo que ya cosechaste por encima de tu costo promedio + dividendos y rentas cobrados. '
+      + 'Las cosechas usan el precio del día en que las registraste en la Tesorería. El precio de hoy viene de Google Finance y el historial de Yahoo Finance'
+      + (S && S.fecha ? ` (actualizado ${S.fecha})` : '') + '. La renta fija no aparece aquí: su avance lo ves en la Tesorería.' + (DEMO ? ' Estás en la demo: precios y movimientos inventados.' : '');
+  }
+  async function elegir(a) {
+    sel = a; guardar(); hover = null; marcar(); tabla(); cabecera(); dibujar();
+    const S = await cargarSerie(a); if (sel !== a) return; series[a] = S; cabecera(); dibujar(); nota();
+  }
+
+  async function render(b) {
+    if (!model) return;
+    if (box !== b || !b.querySelector('.gr')) { box = b; armar(); }
+    if (filasDe !== llaveDatos() || !filas) { tabla(); await cargarFilas(); }
+    chips();
+    const todos = (filas || []).map(f => f.activo).concat(model.items.filter(i => i.key !== 'RENTA_FIJA').map(i => i.activo));
+    if (!sel || todos.indexOf(sel) < 0) sel = todos[0] || null;
+    resumen(); tabla(); marcar(); nota();
+    if (sel) elegir(sel);
+  }
+  return { render };
+})();
+
 window.MAREA = (() => {
   const wrap = $('app').querySelector('.wrap'), header = wrap.querySelector('header.top');
   const mk = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -7141,6 +7433,7 @@ window.MAREA = (() => {
     ayto: '<path d="M3 10 12 4l9 6M5.5 10v8M10 10v8M14 10v8M18.5 10v8M3 20.5h18"/>',
     bitacora: '<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
     cartas: '<rect x="3.5" y="6" width="10" height="14" rx="1.5" transform="rotate(-10 8.5 13)"/><rect x="10" y="4" width="10" height="14" rx="1.5" transform="rotate(8 15 11)"/><path d="M15 9.5l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z"/>',
+    graf: '<path d="M7 4v16M17 6v12"/><rect x="5" y="8" width="4" height="7" rx="1"/><rect x="15" y="9" width="4" height="5" rx="1"/><path d="M3 21h18"/>',
     simula: '<path d="M3 5v15h18"/><path d="M6 9l4 6 3-3 3 4 4-8"/><path d="M16 4h4v4"/>',
     mapa: '<path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5"/><path d="M15 6.5V20"/>',
     ACCIONES: '<path d="M3 20V10l5 3V10l5 3V6h3v-2h3v16z"/>', FIBRAS: '<rect x="5" y="3" width="9" height="18" rx="1"/><path d="M14 9h5v12h-5M8 7h1M11 7h1M8 11h1M11 11h1M8 15h1M11 15h1"/>',
@@ -7198,9 +7491,10 @@ window.MAREA = (() => {
     ayto: () => 'Tus metas, el cierre del mes y, en ' + mesesCeremonia() + ', la ceremonia de reordenamiento.',
     bitacora: 'Tus créditos y los reportes de tu ciudad mes a mes.',
     cartas: 'Abre sobres y colecciona cartas que explican cómo ganan dinero las empresas, los edificios de tus FIBRAs, las obras de México y el bitcoin. Los primeros 4 sobres son gratis; después cada uno cuesta 100 créditos. Tu álbum se guarda en tu usuario.',
+    graf: 'La gráfica de cada activo con 5 años de precios diarios en pesos. La línea dorada es tu costo promedio, los ladrillos dorados tus aportaciones y las marcas coral tus cosechas. Abajo, cuánto llevas ganado desde el primer día: lo que vale hoy contra tu costo, lo que ya cosechaste y las rentas y dividendos cobrados.',
     simula: 'Tu dinero de hoy pasando por una crisis real del pasado: cuánto hubiera bajado y cuánto tardó en volver, con y sin aportaciones. Es aproximado y sirve para entender, no para predecir.'
   };
-  const SCR = [['fundacion', 'Fundación', 'Fundar'], ['mercado', 'Mercado', 'Mercado'], ['plano', 'Plano', 'Plano'], ['tesoreria', 'Tesorería', 'Tesorería'], ['ingresos', 'Ingresos', 'Ingresos'],
+  const SCR = [['fundacion', 'Fundación', 'Fundar'], ['mercado', 'Mercado', 'Mercado'], ['graf', 'Gráficas', 'Gráficas'], ['plano', 'Plano', 'Plano'], ['tesoreria', 'Tesorería', 'Tesorería'], ['ingresos', 'Ingresos', 'Ingresos'],
     ['cartas', 'Cartas', 'Cartas'], ['simula', 'Simulador', 'Simular'],
     ['ayto', 'Ayuntamiento', 'Cabildo']];
   const VISTA = { mercado: 'pf', tesoreria: 'ed', ingresos: 'prod', ayto: 'cierre' };   // vista de consulta de cada pantalla
@@ -7225,7 +7519,7 @@ window.MAREA = (() => {
   const help = () => null;   // la ayuda de cada pantalla ahora sale con el botón "¿Qué es esto?" del encabezado
   const put = (id, ...els) => els.filter(Boolean).forEach(e => S[id].appendChild(e));
   const box = id => { const e = mk('div', 'mbox'); e.id = id; return e; };
-  const B = { fund: box('mFund'), perf: box('mPerf'), ronda: box('mRonda'), plano: box('mPlano'), tes: box('mTes'), ing: box('mIng'), ayto: box('mAyto'), log: box('mLog'), cartas: box('mCartas'), simula: box('mSimula') };
+  const B = { fund: box('mFund'), perf: box('mPerf'), ronda: box('mRonda'), plano: box('mPlano'), tes: box('mTes'), ing: box('mIng'), ayto: box('mAyto'), log: box('mLog'), cartas: box('mCartas'), simula: box('mSimula'), graf: box('mGraf') };
   put('fundacion', help('fundacion'), B.fund);
   put('mercado', wrap.querySelector('.under'), $('stage'), $('zoominfo'), $('events'), wrap.querySelector('.live'), B.perf, B.ronda, wrap.querySelector('.hud'), $('pfView'), $('districts'));
   put('plano', help('plano'), B.plano, $('bands'));
@@ -7234,6 +7528,7 @@ window.MAREA = (() => {
   put('ayto', help('ayto'), B.ayto, $('ceremony'), $('metas'), $('cierrePanel'), $('simPanel'), $('sellPanel'));
   put('cartas', B.cartas);
   put('simula', B.simula);
+  put('graf', B.graf);
   let cur = 'mercado';
   const nav = $('mNav');
 
@@ -7874,6 +8169,8 @@ window.MAREA = (() => {
     plano: { ok: () => hasMetas(), pista: 'Se abre cuando guardes tus metas en el Cabildo.', k: () => 'RENTA_FIJA', e: 'orgulloso',
       fr: ['¡Ya tienes plano! Aquí comparo cada barrio contra la meta que tú pusiste.', 'Mientras el punto esté dentro de la franja, no hay que mover nada. Lo revisé con regla y escuadra.'], acc: 'Ver mi plano' },
     ayto: { ok: () => true, pista: '', k: () => 'RENTA_FIJA', e: 'feliz', fr: [], acc: '' },
+    graf: { ok: () => ((raw && raw.posiciones) || []).length > 0, pista: 'Se abre con tu primer registro en la Tesorería.', k: () => 'ACCIONES', e: 'euforia',
+      fr: ['¡Ya tienes gráficas! Aquí ves la marea de cada activo y tu costo como cimiento dorado.', 'Abajo está cuánto llevas ganado desde el primer día, con rentas y dividendos incluidos.'], acc: 'Ver mis gráficas' },
     cartas: { ok: () => ((raw && raw.posiciones) || []).length > 0, pista: 'Se abre con tu primer registro en la Tesorería.', k: () => 'BITCOIN', e: 'euforia',
       fr: ['¡Llegaron 4 sobres de bienvenida! Adentro hay cartas con secretos de la ciudad.', 'Cada mes que aportes te gana otro sobre. Satoshi ya quiere abrir uno.'], acc: 'Abrir mis sobres' },
     ingresos: { ok: () => pagosLlegados(), pista: 'Se abre cuando llegue tu primer pago de rentas o dividendos.', k: () => 'FIBRAS', e: 'fiesta',
@@ -7938,7 +8235,7 @@ window.MAREA = (() => {
     $('mRacha').textContent = ST ? `${ST.s} ${ST.s === 1 ? 'mes' : 'meses'}` : '—';
     const n = Object.values(P).filter(Boolean).length; $('mBellN').textContent = n; $('mBellN').hidden = !n;
   }
-  const PANT = { fundacion: () => rFund(), mercado: () => { rPerf(); rRonda(); VECINOS_UI.pintar(); }, plano: () => rPlano(), tesoreria: () => rTes(), ingresos: () => rIng(), ayto: () => rAyto(), cartas: () => JUEGO.cartas(B.cartas), simula: () => JUEGO.simula(B.simula) };
+  const PANT = { fundacion: () => rFund(), mercado: () => { rPerf(); rRonda(); VECINOS_UI.pintar(); }, plano: () => rPlano(), tesoreria: () => rTes(), ingresos: () => rIng(), ayto: () => rAyto(), cartas: () => JUEGO.cartas(B.cartas), graf: () => { if (window.GRAF) GRAF.render(B.graf); }, simula: () => JUEGO.simula(B.simula) };
   let elegido = !!(location.hash || '').slice(1), guiado = false;
   function render() {
     onOff();
