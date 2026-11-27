@@ -7240,7 +7240,7 @@ window.GRAF = (() => {
           <div class="gr-seg" id="grRangos" role="group" aria-label="Periodo">${RANGOS.map(([l, n]) => `<button type="button" data-gr="${n}">${l}</button>`).join('')}</div>
           <div class="gr-seg" id="grTipo" role="group" aria-label="Tipo de gráfica"><button type="button" data-grt="marea">Marea</button><button type="button" data-grt="velas">Velas</button></div></div>
         <div class="gr-head"><div><div class="gr-nm" id="grNm"></div><div class="gr-sub" id="grSub"></div></div><div class="gr-big" id="grPrecio"></div><div class="gr-cam" id="grCambio"></div></div>
-        <div class="gr-leg"><span><b style="background:#f6c453"></b>Tu costo promedio</span><span><b style="background:#f6c453;width:9px;height:9px"></b>Tus aportaciones</span><span><b style="background:#ff7a6b;width:9px;height:9px"></b>Cosechas</span>
+        <div class="gr-leg"><span><b style="background:#f6c453"></b>Tu costo promedio</span><span><b style="background:#f6c453;width:9px;height:9px"></b>Tus aportaciones</span><span><b style="background:#ff7a6b;width:9px;height:9px"></b>Cosechas</span><span><b style="background:#e8ecff;width:9px;height:9px"></b>Inicio de tu registro</span>
           <label><input type="checkbox" id="grMm50">Promedio 50 días</label><label><input type="checkbox" id="grMm200">Promedio 200 días</label></div>
         <div class="gr-fig" id="grFig"><canvas id="grCv"></canvas><div class="gr-tip" id="grTip"></div><div class="gr-msg" id="grMsg" hidden></div></div>
         <div class="gr-stats" id="grStats"></div>
@@ -7324,6 +7324,7 @@ window.GRAF = (() => {
     const cerca = f => { if (pos.has(f)) return pos.get(f); let i = S.d.findIndex(d => d >= f); return i < 0 ? null : i; };
     ((F && F.movs) || []).forEach(m => { const k = cerca(String(m[0]).slice(0, 10)); if (k == null || k < s0) return;
       const x = Math.round(X(k - s0)), y = Math.round(Y(S.c[k])), cos = m[1] < 0;
+      if (m[3] === 'inicio') { ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 6, y - 6, 12, 12); ctx.fillStyle = '#e8ecff'; ctx.fillRect(x - 4, y - 4, 8, 8); ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 2, y - 2, 4, 4); return; }
       ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 6, y - 6, 12, 12); ctx.fillStyle = cos ? '#ff7a6b' : '#f6c453'; ctx.fillRect(x - 4, y - 4, 8, 8);
       if (!cos) { ctx.fillStyle = '#0a0f24'; ctx.fillRect(x - 1, y - 3, 2, 6); ctx.fillRect(x - 3, y - 1, 6, 2); } });
     const ult = S.c[N - 1], yl = Y(ult); ctx.fillStyle = '#e8ecff'; ctx.fillRect(L + cw + 2, yl - 9, R - 4, 18); ctx.fillStyle = '#0a0f24';
@@ -7334,7 +7335,7 @@ window.GRAF = (() => {
     const S = serie(), k = geo.s0 + i, F = fila(), d = new Date(S.d[k] + 'T12:00:00');
     const vs = F && F.prom > 0 ? (S.c[k] / F.prom - 1) * 100 : null, m = ((F && F.movs) || []).find(x => String(x[0]).slice(0, 10) === S.d[k]);
     return `${esc(d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))}<br>Cierre <b>${f$(S.c[k])}</b><br>Máx ${f$(S.h[k])} · Mín ${f$(S.l[k])}`
-      + (vs != null ? `<br>vs tu costo <b class="${cl(vs)}">${pc(vs)}</b>` : '') + (m ? `<br><span style="color:${m[1] < 0 ? '#ff7a6b' : '#f6c453'}">${m[1] < 0 ? 'Cosechaste' : 'Aportaste'} ${tit(Math.abs(m[1]))} títulos</span>` : '');
+      + (vs != null ? `<br>vs tu costo <b class="${cl(vs)}">${pc(vs)}</b>` : '') + (m ? (m[3] === 'inicio' ? `<br><span style="color:#e8ecff">Aquí empieza tu registro: ya tenías ${tit(m[1])} títulos</span>` : `<br><span style="color:${m[1] < 0 ? '#ff7a6b' : '#f6c453'}">${m[1] < 0 ? 'Cosechaste' : 'Aportaste'} ${tit(Math.abs(m[1]))} títulos</span>`) : '');
   }
 
   /* ---------- cabecera, vecino, resumen y tabla ---------- */
