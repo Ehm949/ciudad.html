@@ -5437,10 +5437,10 @@ function guiaPaso() {
   if (st === 'inicio') return [GL('ACCIONES', ['euforia', 'feliz'], '¡Hola, hola! Soy Chela, de Fábricas. Aquí escribimos las reglas de tu ciudad: qué parte de tu dinero vive en cada barrio.'),
     GL('FIBRAS', ['broma', 'orgulloso'], 'Don Ramiro, para servirle. Tranquilo: nada se guarda hasta el final. Puedes ir y venir como inquilino indeciso.'),
     GL('RENTA_FIJA', ['preocupado', 'orgulloso'], 'Inge Tacho reportándose. Si no sabes por dónde empezar, toma una estrategia ya hecha y luego le mueves. Así trabajamos los ingenieros: plano primero, ajustes después.'),
-    GL('BITCOIN', ['fiesta', 'broma', 'euforia'], '¡Y yo soy Lupita! Elige abajo y nos vemos en mi barrio… si me dejas un lugarcito.')];
+    GL('BITCOIN', ['fiesta', 'broma', 'euforia'], '¡Y yo soy Lupita, la de la dinamita! Elige abajo y nos vemos en mi mina… si me dejas un lugarcito.')];
   if (st === 'pct') return [GL('RENTA_FIJA', ['orgulloso', 'broma'], 'Ahora sí, números. Cada barrio recibe un porcentaje y entre los cuatro deben sumar 100%. Ni 99 ni 101: ¡cien!'),
     GL('RENTA_FIJA', ['feliz', 'preocupado'], 'Más Obras públicas = ciudad tranquila. Más Fábricas e Inmuebles = más crecimiento… y también más sustos.'),
-    GL('BITCOIN', ['triste', 'llorando', 'broma'], 'Si un barrio queda en 0%, nos saltamos su pregunta. Sin rencores… bueno, poquitos.')];
+    GL('BITCOIN', ['triste', 'llorando', 'broma'], 'Si un barrio queda en 0%, nos saltamos su pregunta. Sin rencores… bueno, una explosioncita de coraje.')];
   if (st === 'Acciones') {
     if (!modo) return [GL('ACCIONES', ['euforia', 'fiesta'], 'Bienvenido a Fábricas: aquí tu dinero se vuelve socio de empresas de todo el mundo. Y tengo una pregunta importantísima…'),
       GL('ACCIONES', ['feliz', 'orgulloso'], '<b>Versión fácil:</b> un solo instrumento que ya trae miles de empresas de todos los continentes. Ventaja: revisas una sola cosa y él solito reparte entre regiones. Desventaja: tú no decides cuánto va a cada región.'),
@@ -5479,9 +5479,9 @@ function guiaPaso() {
       GL('BITCOIN', ['broma'], '¿Puros préstamos al gobierno? ¡Qué aburrido, Inge!'),
       GL('RENTA_FIJA', ['orgulloso', 'broma'], 'Aburrido pero seguro, Lupita. ' + autoTxt('Renta fija'))];
   }
-  if (st === 'Cripto') return [GL('BITCOIN', ['euforia', 'fiesta'], `¡Mi barrio! Oro virtual. Aquí solo vive uno: <b>${esc(C.uno || 'Bitcoin')}</b>.`),
-    GL('BITCOIN', ['preocupado', 'llorando'], 'Te soy honesta: varias veces ha perdido más de la mitad de su valor. ¡Varias! Ponle solo lo que aguantarías ver caer.'),
-    GL('BITCOIN', ['broma', 'orgulloso'], '¿Por qué tenerlo? No depende de ningún gobierno ni empresa. Es el chile de la salsa: una pizca, no el frasco entero.')];
+  if (st === 'Cripto') return [GL('BITCOIN', ['euforia', 'fiesta'], `¡Mi barrio! ¡KABUM! Oro virtual. Aquí solo vive uno: <b>${esc(C.uno || 'Bitcoin')}</b>.`),
+    GL('BITCOIN', ['preocupado', 'llorando'], 'Te soy honesta: a mí me encantan las explosiones, pero esto ha perdido más de la mitad de su valor varias veces. ¡Varias! Ponle solo lo que aguantarías ver volar.'),
+    GL('BITCOIN', ['broma', 'orgulloso'], '¿Por qué tenerlo? No depende de ningún gobierno ni empresa. Es como la dinamita: una mecha corta, no la caja entera.')];
   return [GL('FIBRAS', ['orgulloso', 'feliz'], 'Revisa la tabla: así quedan las reglas de tu ciudad.'),
     GL('RENTA_FIJA', ['broma', 'preocupado'], 'La tolerancia la ponemos nosotros: es cuánto se puede alejar cada barrio antes de que suene el semáforo. ¡Piii!'),
     GL('ACCIONES', ['euforia', 'fiesta'], 'Cuando le des «Guardar», la ciudad empieza a calcular con ellas. ¡Y luego nos vamos a la Fundación a construir!')];
@@ -5924,15 +5924,15 @@ window.VECINOS = (() => {
       orgulloso: ['Aportación registrada. Te pondría una placa conmemorativa.', 'Otro mes cumplido. Esto es infraestructura de la buena.'],
       obra: ['Obra entregada en {a}: a tiempo y con planos. Lo anoté con pluma.', 'Creció {a}. Le puse conos naranjas de honor.', 'Inauguramos en {a}. Vinieron cuatro personas y el perro. Récord.'] },
     BITCOIN: {
-      feliz: ['¡Oro virtual sube {p}! Estoy tranquila. No, no estoy tranquila. ¡AAAH!', 'Sube {p}. Ya le dije a mi gato que somos ricos (no somos ricos).'],
-      euforia: ['¡¡{p}!! ¡A LA LUNA! Bueno, a la azotea, pero ¡A LA AZOTEA!', '¡{a} se volvió loco! Yo también, poquito.'],
-      broma: ['Hoy bitcoin no se movió. Raro. Le estoy tomando la temperatura.', 'Día tranquilo en el oro virtual. Sospechoso. Muy sospechoso.'],
-      triste: ['Bajamos {p}. Estoy bien. Estoy… bien. ¿Alguien tiene un abrazo?', 'Baja {p}. El oro virtual hace esto; es su forma de ser.'],
-      llorando: ['¡¡BUAAA!! ¡{p}! …Ok, ya lloré. Es oro virtual: sube como cohete y baja como piñata.', 'Mis lágrimas son digitales, pero igual mojan.'],
-      fiesta: ['¿Dividendos? Aquí no hay, pero yo celebro por solidaridad.', '¡Fiesta en la ciudad! Traje luces de neón.'],
-      preocupado: ['Oro virtual se salió de su franja. Yo también me paso a veces, pero de café.', 'Fuera del plan. En la ceremonia lo regresamos a su lugar.'],
-      orgulloso: ['¡Aportaste este mes! Tu constancia brilla más que mi visor.', 'Mes cumplido. Eso sí no lo mueve el mercado.'],
-      obra: ['¡Creció {a}! Satoshi inauguró subiéndose encima.', 'Obra nueva en {a}. Mi primo dice que él lo sugirió. No lo sugirió.', 'Más oro virtual en {a}. ¡Bailecito en la azotea!'] } };
+      feliz: ['¡Oro virtual sube {p}! Lo celebré con un cartuchito de dinamita. Chiquito. Bueno, mediano.', 'Sube {p}. ¡KABUM! Perdón, era la mina. Pero también era yo de la emoción.'],
+      euforia: ['¡¡{p}!! ¡Prendan TODAS las mechas! ¡A LA AZOTEA Y MÁS ALLÁ!', '¡{a} explotó para arriba! Así me gustan las cosas: con humo y ruido.'],
+      broma: ['Hoy bitcoin no se movió. Así que exploté una piedra para que pasara algo.', 'Día tranquilo. Demasiado tranquilo. Ya fui por más mechas.'],
+      triste: ['Bajamos {p}. La dinamita salió para el otro lado. Gajes del oficio.', 'Baja {p}. Me quedé con el casco tiznado y la sonrisa chueca.'],
+      llorando: ['¡¡BUAAA!! ¡{p}! Me explotó en la cara… Ya, ya. La mina sigue aquí, nomás voló el precio.', '¡KABUM al revés! Tengo hollín hasta en las cejas, pero no se cayó ningún edificio.'],
+      fiesta: ['¿Dividendos? Aquí no hay, pero cualquier pretexto es bueno para unos cohetes.', '¡Fiesta en la ciudad! Yo traje los fuegos artificiales. Nadie me los pidió.'],
+      preocupado: ['Oro virtual se salió de su franja. Hasta yo sé cuándo es demasiada dinamita.', 'Fuera del plan. En la ceremonia lo regresamos a su lugar… sin explotar nada, prometo.'],
+      orgulloso: ['¡Aportaste este mes! Ese es el estallido que más me gusta: el de la constancia.', 'Mes cumplido. Eso ni la dinamita lo mueve.'],
+      obra: ['¡Creció {a}! Abrí el túnel nuevo con un ¡BUM! muy profesional.', 'Obra nueva en {a}. Satoshi, mi gato, se escondió del estruendo. Ya salió.', 'Más oro virtual en {a}. ¡Mecha corta y bailecito en la azotea!'] } };
 
   // ---------- dibujo ----------
   function cara(k, est, t, g, ox = 0, oy = 0) {
@@ -6041,15 +6041,15 @@ window.VECINOS_UI = (() => {
     RENTA_FIJA: { up: ['Los intereses cayeron a las 9:00 en punto. Les tomé foto para el álbum.', 'Hoy tapamos el bache de la calle 5. Mañana aparecerá otro, pero hoy ganamos nosotros.', 'Llegaron los planos del puente nuevo. Tienen regla, escuadra y cero sorpresas. Perfecto.', 'La tasa siguió igual. Me gusta cuando las cosas siguen igual.', 'Mi termo mantuvo el café caliente ocho horas. Infraestructura de calidad.', 'Inauguramos una banqueta. Vinieron tres personas y un perro. Fue emotivo.'],
       down: ['La tasa bajó un poquito. Lo anoté con lápiz, por si se arrepiente.', 'Volvió el bache de la calle 5. Ya le pusimos nombre: Don Bache.', 'Se me enfrió el café. No pasa nada, pero quería contarlo.', 'Hoy el presupuesto vino más flaco. Igual seguimos construyendo, nomás más despacio.', 'Un cono naranja desapareció. Abrí investigación. Sospecho del perro de la banqueta.'],
       flat: ['Hoy cobramos intereses. Mañana también. Pasado mañana… adivinaron.', 'Revisé la tasa tres veces. No cambió. Eso, para mí, es un deporte extremo.', 'Me senté en mi banqueta nueva a ver el bache. Nos respetamos.', 'Día ordenado. Hasta los conos naranjas estaban alineados.', 'Pasó el camión de la basura puntual. Aplaudí solo y no me arrepiento.'] },
-    BITCOIN: { up: ['Satoshi, mi gato, se subió a la azotea cuando subió el precio. Dice que es su obra. Lo dejo creerlo.', 'Mi primo, el que "sabe de cripto", hoy sí le atinó. No le voy a decir que fue suerte.', 'Hoy el visor se me empañó de la emoción. O del vapor del café. Emoción, mejor.', 'Subimos y bailé en la azotea. Los vecinos de Obras públicas me miraron con lástima. No me importa.', 'Le puse un collar nuevo a Satoshi con las ganancias imaginarias. Él no sabe que son imaginarias.', 'Hoy soñé que llegábamos a la luna. Desperté en la azotea. Es casi lo mismo.'],
-      down: ['Satoshi se escondió abajo de la cama en cuanto vio el precio. Yo me metí con él.', 'Mi primo dice que "era obvio". Ayer dijo lo contrario. Mi primo es un oráculo bidireccional.', 'Bajó. Lloré. Hice un té. Volvió a bajar. Hice otro té. Tengo mucho té.', 'Hoy no miré el precio… bueno, 40 veces. Pero no más de 40.', 'Se me cayó el visor de la cara al ver la gráfica. Lo recogí. Seguimos.', 'Satoshi tiró el router. Por un momento el precio dejó de bajar. Gato sabio.'],
-      flat: ['Hoy bitcoin no se movió. Raro. Le tomé la temperatura y está normal. Sospechoso.', 'Satoshi durmió todo el día. El mercado también. Los dos roncan.', 'Día tranquilo en el oro virtual. Mi primo no me escribió. Doble milagro.', 'Me quedé viendo la gráfica plana como quien ve el mar. Bonito y aburrido.', 'Limpié mi visor. No había nada que ver, pero quedó brillante.'] } };
+    BITCOIN: { up: ['Satoshi, mi gato, se subió a la azotea a ver los fuegos artificiales que prendí. Sí, otra vez.', 'Subimos y exploté la piedra más grande de la mina. Los de Obras públicas cerraron sus ventanas.', 'Hoy el visor se me empañó. Del humo. Y de la emoción.', 'Mi primo, el que "sabe de cripto", hoy le atinó. Le regalé una mecha de premio.', 'Hice un túnel nuevo nomás por gusto. ¡BUM! Quedó precioso.'],
+      down: ['La dinamita salió para el otro lado. Pasa en las mejores minas.', 'Tengo el casco tiznado, pero la mina sigue en pie.', 'Satoshi y yo barrimos el hollín y seguimos. Ni un edificio se cayó.', 'Explotó para abajo. Igual de ruidoso, menos divertido.'],
+      flat: ['Hoy bitcoin no se movió. Ya estoy buscando mechas.', 'Día tan quieto que se oye caer el polvo. Me desespera.', 'Nada explotó hoy. Ni yo. Récord personal.'] } };
   // cómo remata cada vecino una noticia
   const REMATE = {
     ACCIONES: { up: ['Yo no hice nada, pero me anoto el crédito.', 'La Chimuela y yo lo celebramos con pan dulce.', 'El Beto dice que fue por su playlist.'], down: ['No me vean a mí, yo nomás reporto.', 'La Chimuela también está de malas, así que estamos parejas.', 'Mañana le echamos más aceite y más ganas.'], flat: ['Lo cual, para una fábrica, es descanso.', 'Yo aproveché para dormirme en el turno.'] },
     FIBRAS: { up: ['Hasta la señora Chuy sonrió, y eso cuesta.', 'Los ladrillos lo saben: aquí se vive bien.', 'Me lo tomo personal, con cafecito.'], down: ['Las rentas siguen llegando, aunque el precio ande llorón.', 'El ladrillo no se moja por dentro, se los juro.', 'Un casero de verdad no vende la casa porque llovió.'], flat: ['Ni modo, no todos los días hay chisme.', 'Aproveché para contar llaves.'] },
     RENTA_FIJA: { up: ['Puntual, como me gusta.', 'Lo anoté con pluma, no con lápiz.', 'Esto es infraestructura de la buena.'], down: ['Igual seguimos construyendo, nomás más despacio.', 'Puse conos naranjas alrededor, por si acaso.', 'Ni el bache de la calle 5 es tan hondo.'], flat: ['Para nosotros, un día perfecto.', 'Ordenado, aburrido, hermoso.'] },
-    BITCOIN: { up: ['¡A LA AZOTEA!', 'Satoshi dice que lo vio venir. No lo vio venir.', 'Mi primo ya está presumiendo. Ni le contesten.'], down: ['Es oro virtual: sube como cohete, baja como piñata.', 'Estoy bien. Estoy… bien. ¿Alguien tiene un abrazo?', 'Satoshi y yo nos escondemos juntos, no se preocupen.'], flat: ['Sospechoso. Muy sospechoso.', 'Le tomé la temperatura al mercado y está normal.'] } };
+    BITCOIN: { up: ['¡KABUM! ¡A LA AZOTEA!', 'Satoshi dice que él prendió la mecha. No la prendió.', '¡Más humo, más alegría!'], down: ['Es oro virtual: sube como cohete y baja como cohete mal prendido.', 'Me explotó en la cara, pero sigo de pie.', 'Satoshi y yo nos escondemos detrás de las piedras, no se preocupen.'], flat: ['Sospechoso. Muy sospechoso. Y sin explosiones.', 'Ya voy por más dinamita.'] } };
   function estado(k) {
     const M = window.JVIEW || model, c = M.classes[k], items = c.items.filter(i => i.valor > 0);
     const chg = c.chg || 0, top = items.slice().sort((a, b) => Math.abs(b.hoy || 0) - Math.abs(a.hoy || 0))[0];
@@ -7438,16 +7438,19 @@ window.MAREA = (() => {
         G(k, ['preocupado', 'triste'], 'Pero su precio sube y baja como el de una acción, y si los inquilinos se van, las rentas bajan. Ay, los inquilinos…'),
         ...(m >= 1 ? [G(k, ['euforia', 'orgulloso'], toca), G(k, ['orgulloso', 'broma'], 'Ese reparto entre FIBRAs lo marca la hoja de la ciudad y se revisa cada mes. Unas rentan naves industriales, otras oficinas y centros comerciales: si a una le va mal, otra aguanta.')] : nada),
         G(k, ['feliz', 'fiesta'], 'Se consiguen en tu casa de bolsa, como una acción. Luego a la Tesorería, mijo, y le pongo su letrero.')],
-      BTC: [G(k, ['euforia', 'fiesta'], '¡Por fin mi barrio! Oro virtual. Bitcoin. ¡BITCOIN!'),
+      BTC: [G(k, ['euforia', 'fiesta'], '¡Por fin mi barrio! Oro virtual. Bitcoin. ¡KABUM!'),
         G(k, ['broma', 'feliz'], 'Algunas personas tienen un pedacito porque no depende de ningún gobierno ni empresa. Es opcional, eh. No me ofendo… bueno, poquito.'),
-        G(k, ['llorando', 'preocupado'], 'La verdad verdadera: varias veces ha perdido más de la mitad de su valor. ¡Más de la mitad! Pon solo lo que estarías dispuesto a perder.'),
+        G(k, ['llorando', 'preocupado'], 'La verdad verdadera: amo el riesgo, pero esto varias veces ha perdido más de la mitad de su valor. ¡Más de la mitad! Pon solo lo que estarías dispuesto a ver volar.'),
         ...(m >= 1 ? [G(k, ['orgulloso', 'euforia'], toca + ' Va por monto: puedes tener un pedacito chiquito de bitcoin.')] : nada),
-        G(k, ['fiesta', 'broma'], 'Se consigue en una plataforma de criptomonedas regulada. Y luego… ¡Tesorería! ¡Mina nueva!')]
+        G(k, ['fiesta', 'broma'], 'Se consigue en una plataforma de criptomonedas regulada. Y luego… ¡Tesorería! ¡Mina nueva! ¡BUM!')]
     };
     return L[p.k] || [];
   }
   // opciones de las ventanas: [qué haces] lo que ganas en verde, lo que cuesta en rojo, créditos en dorado
   const OP = (attrs, label, cuerpo, sec) => `<button type="button" class="vg-op mbtn${sec ? ' sec' : ''}" ${attrs}><b>[${label}]</b> ${cuerpo}</button>`;
+  // guías en PDF para conseguir cada activo (viven en la carpeta guias/ del repo)
+  const GUIA_PDF = { CETES: ['guias/guia-cetesdirecto.pdf', 'Cetesdirecto'], UDI: ['guias/guia-cetesdirecto.pdf', 'Cetesdirecto'], ETF: ['guias/guia-gbm-etf-fibras.pdf', 'GBM, con orden limitada'], FIBRA: ['guias/guia-gbm-etf-fibras.pdf', 'GBM, con orden limitada'], BTC: ['guias/guia-gbm-bitcoin.pdf', 'GBM, con un ETF de bitcoin'] };
+  const OP_PDF = k => { const g = GUIA_PDF[k]; return g ? `<a class="vg-op mbtn sec" href="${g[0]}" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;text-decoration:none;color:inherit"><b>[Guía paso a paso (PDF)]</b> <span class="ok">Cómo conseguirlo en ${g[1]}, con dibujos de la ciudad.</span></a>` : ''; };
   const ESC_PASO = { CETES: 'bank', UDI: 'muralla', ETF: 'fab', FIBRA: 'inm', BTC: 'mina' }, ESC_BARRIO = { RENTA_FIJA: 'bank', ACCIONES: 'fab', FIBRAS: 'inm', BITCOIN: 'mina' };
   const riesgo = n => `<span class="mriesgo" aria-label="Riesgo ${n} de 5" title="Riesgo ${n} de 5">${[1, 2, 3, 4, 5].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</span>`;
   function rFund() {
@@ -7462,7 +7465,7 @@ window.MAREA = (() => {
           VGUIA.L('ACCIONES', 'euforia', `¡Bienvenido a la Fundación! Vamos a levantar una ciudad de ${money(META2)}, piso por piso, de lo más seguro a lo más arriesgado.`),
           VGUIA.L('ACCIONES', 'preocupado', 'Pero antes necesitamos tu plan: qué parte de tu dinero va en cada barrio. Sin plano no hay obra; eso hasta yo lo sé.'),
           VGUIA.L('FIBRAS', 'orgulloso', 'Te lo armamos entre los cuatro en Tus metas. Hay estrategias ya hechas; luego le mueves a tu gusto.'),
-          VGUIA.L('BITCOIN', 'broma', '¡Ándale, dale al botón! Ya quiero ver mi barrio.')],
+          VGUIA.L('BITCOIN', 'broma', '¡Ándale, dale al botón! Ya tengo la mecha prendida.')],
         { titulo: 'Paso 0 · Tu plan', escena: 'plano', ops: OP('data-go="ayto:metas"', 'Elegir mi plan', '<span class="ok">Lo armamos juntos en Tus metas.</span> <span class="cr">+10 créditos</span>') });
       VGUIA.wire(B.fund);
       return;
@@ -7476,9 +7479,10 @@ window.MAREA = (() => {
         if (!cur) return `<li class="${st ? 'done' : 'lock'}" style="--c:${col}">${head}</li>`;
         return `<li class="cur" style="--c:${col}">${head}
           ${VGUIA.html('fund-' + p.k + (m >= 1 ? '' : '-0'), guiaFund(p, P, m), { titulo: `${n + 1} · ${p.ed}`, escena: ESC_PASO[p.k],
-            ops: m >= 1 ? OP(`data-reg="${p.g}"`, 'Ya lo tengo', '<span class="ok">Regístralo en la Tesorería y aparece tu edificio.</span> <span class="cr">+15 créditos</span>')
+            ops: (m >= 1 ? OP(`data-reg="${p.g}"`, 'Ya lo tengo', '<span class="ok">Regístralo en la Tesorería y aparece tu edificio.</span> <span class="cr">+15 créditos</span>')
                 + OP(`data-calc="${Math.round(P.falta)}"`, 'Ver el reparto completo', `<span class="ok">Abre la calculadora con ${money(P.falta)}.</span>`, true)
-              : OP(`data-salta="${p.k}"`, 'Entendido, sigo', '<span class="ok">Pasas al siguiente piso.</span> <span class="cr">+15 créditos</span>') })}
+              : OP(`data-salta="${p.k}"`, 'Entendido, sigo', '<span class="ok">Pasas al siguiente piso.</span> <span class="cr">+15 créditos</span>'))
+              + OP_PDF(p.k) })}
           ${m >= 1 ? `<p class="foot" style="margin:4px 0">Lo que te toca en este paso:</p>${listaPaso(P, p.k)}
             <p class="foot">Es el mismo cálculo de la Aportación del mes con ${money(P.falta)}. Los precios cambian cada día, así que el número de títulos puede variar un poco.</p>` : ''}</li>`;
       }).join('');
