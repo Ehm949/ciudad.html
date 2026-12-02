@@ -1019,6 +1019,40 @@ details.mcalc p{margin:6px 0 0}
 .gr-tab tfoot td{font-weight:700;border-bottom:0;border-top:2px solid #e8ecff}
 .gr-nota{color:#9aa3c7;font-size:13px;margin:0;max-width:85ch}
 @media(max-width:600px){.gr-stats div{border-right:0;border-bottom:1px solid #24305e}.gr-fig{height:300px}}
+
+/* ---------- Plano: tabla de equilibrio ---------- */
+.pl-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:4px 0 14px}
+.pl-kpis div{background:var(--panel,#111a38);border:1px solid rgba(140,160,255,.18);border-radius:14px;padding:12px 16px;min-width:0}
+.pl-kpis small{display:block;color:var(--muted,#9aa3c7);font-size:13px}
+.pl-kpis b{font:600 clamp(18px,2.2vw,24px) "IBM Plex Mono",ui-monospace,monospace;white-space:nowrap}
+.pl-kpis p{margin:2px 0 0;color:var(--muted,#9aa3c7);font-size:13px}
+.pl-card{background:var(--panel,#111a38);border:1px solid rgba(140,160,255,.18);border-radius:16px;overflow:hidden}
+.pl-tab{border-collapse:collapse;width:100%;font-size:14.5px}
+.pl-tab th{font-size:12.5px;color:var(--muted,#9aa3c7);font-weight:600;text-align:right;padding:11px 14px;border-bottom:1px solid rgba(140,160,255,.18);white-space:nowrap}
+.pl-tab th:first-child,.pl-tab td:first-child{text-align:left}
+.pl-tab td{padding:12px 14px;border-bottom:1px solid rgba(140,160,255,.14);text-align:right;font-family:"IBM Plex Mono",ui-monospace,monospace;white-space:nowrap;vertical-align:middle}
+.pl-tab tr:last-child td{border-bottom:0}
+.pl-tab td:first-child{font-family:Figtree,system-ui,sans-serif;font-weight:700;white-space:normal}
+.pl-tab small{display:block;color:var(--muted,#9aa3c7);font:12px Figtree,system-ui,sans-serif;font-weight:400}
+.pl-dot{display:inline-block;width:10px;height:10px;margin-right:8px}
+.pl-mu{color:var(--muted,#9aa3c7)} .pl-falta{color:#4fd1b5} .pl-sobra{color:#ff9a6b}
+.pl-franja{position:relative;display:inline-block;height:24px;width:160px;vertical-align:middle}
+.pl-franja i{position:absolute;display:block}
+.pl-franja .eje{left:0;right:0;top:11px;height:2px;background:rgba(140,160,255,.25)}
+.pl-franja .zona{top:5px;height:14px;background:rgba(79,209,181,.2);border:1px solid rgba(79,209,181,.55)}
+.pl-franja .obj{top:2px;width:2px;height:20px;background:#f6c453}
+.pl-franja .yo{top:6px;width:12px;height:12px;margin-left:-6px;background:#4fd1b5;border:2px solid #0a0f24}
+.pl-franja .yo.no{background:#ff7a6b}.pl-franja .yo.cerca{background:#f6c453}.pl-franja .yo.mu{background:#9aa3c7}
+.pl-est{display:inline-block;font:600 12px Figtree,system-ui,sans-serif;padding:3px 10px;border-radius:999px}
+.pl-est.ok{background:rgba(79,209,181,.14);color:#4fd1b5}.pl-est.no{background:rgba(255,122,107,.16);color:#ff7a6b}.pl-est.cerca{background:rgba(246,196,83,.15);color:#f6c453}.pl-est.mu{background:rgba(154,163,199,.12);color:#9aa3c7}
+@media(max-width:760px){
+  .pl-tab thead{display:none}.pl-tab,.pl-tab tbody,.pl-tab tr,.pl-tab td{display:block}
+  .pl-tab tr{padding:12px 14px;border-bottom:1px solid rgba(140,160,255,.14)}
+  .pl-tab td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px}
+  .pl-tab td::before{content:attr(data-l);font:13px Figtree,system-ui,sans-serif;color:var(--muted,#9aa3c7);text-align:left}
+  .pl-tab td:first-child{display:block;font-size:17px;padding-bottom:6px}.pl-tab td:first-child::before{content:none}
+  .pl-tab td .v{text-align:right}.pl-franja{width:min(200px,50vw)}
+}
 </style>
 </head>
 <body>
@@ -7950,20 +7984,34 @@ window.MAREA = (() => {
     if (!hasMetas()) { B.plano.innerHTML = `<article class="mcard"><h3>Primero define tu plan</h3><p>Aquí verás cada barrio contra su meta.</p><button type="button" class="mbtn pri" data-go="ayto:metas">Definir mis metas</button></article>`; return; }
     B.plano.innerHTML = `<div class="mlead mlead-row"><div><h2>Plano de tu ciudad</h2><p>Cada barrio contra la ${term('Meta', 'meta')} que tú pusiste. La franja es tu ${term('Banda', 'banda')}: mientras el punto esté dentro, no hay que mover nada.</p></div>
       <button type="button" class="mbtn pri" data-plano="1" ${hecho ? 'disabled' : ''}>${hecho ? 'Revisado esta semana' : 'Confirmar revisión semanal'} <small>${hecho ? '' : '+10'}</small></button></div>
-      <div class="mgrid">${ORDER.filter(k => model.classes[k].objetivo > 0 || model.classes[k].valor > 0).map(k => {
-        const c = model.classes[k], g = (model.groups || []).find(x => x.key === k), porParte = !(g && g.tol != null), filas = porParte ? BD.filter(b => b.tol != null && b.items.some(i => i.key === k)) : [];
-        // si el barrio se mide por partes (Fábricas con tres instrumentos), el Plano usa las mismas tolerancias que el Semáforo
-        const tol = porParte ? (filas.length ? filas.reduce((a, b) => a + +b.tol, 0) : BAND()) : +g.tol, lo = Math.max(0, c.objetivo - tol), hi = c.objetivo + tol;
-        const mx = Math.max(60, Math.ceil((Math.max(c.pct, hi) + 5) / 10) * 10);
-        const corto = b => String(b.name).replace(/^[^·]+·\s*/, '').replace(/\s*\(.*\)\s*$/, '');
-        const malas = filas.filter(b => b.state === 'over' || b.state === 'under'), ok = !BD.some(b => b.items.some(i => i.key === k) && (b.state === 'over' || b.state === 'under'));   // la misma regla que el Semáforo
-        const est = ok ? ['En banda', 'var(--ok)'] : porParte && filas.length ? [malas.map(b => corto(b) + (b.state === 'over' ? ' arriba' : ' abajo')).join(', '), 'var(--warn)'] : c.pct > hi ? ['Arriba de su banda', 'var(--warn)'] : ['Abajo de su banda', 'var(--warn)'];
-        const tolTxt = porParte && filas.length ? filas.map(b => corto(b) + ' ±' + b.tol).join(' · ') : '± ' + tol;
-        return `<article class="mcard" style="--c:${CLS[k].color}"><h3><span class="mbadge">${ico(k)}</span>${CLS[k].scene} <span class="mpill" style="--c:${est[1]}">${est[0]}</span></h3>
-          <div class="mrow"><span>Hoy ${pct1(c.pct)} · meta ${pct1(c.objetivo)} ${tolTxt}</span><b>${money(c.valor)}</b></div>
-          <div class="mbar" role="img" aria-label="${CLS[k].scene}: ${pct1(c.pct)} contra meta ${pct1(c.objetivo)}"><div class="band" style="left:${lo / mx * 100}%;width:${(hi - lo) / mx * 100}%"></div><div class="goal" style="left:${c.objetivo / mx * 100}%"></div><div class="now" style="left:${Math.min(100, c.pct / mx * 100)}%"></div></div>
-          <div class="mscale"><span>0%</span><span>${mx}%</span></div></article>`;
-      }).join('')}</div><p class="foot">Abajo está el semáforo detallado de tus metas, instrumento por instrumento.</p>`;
+      ${tablaEquilibrio()}`;
+  }
+  // tabla de equilibrio: cada parte de tu plan contra su meta, cuánto le falta o le sobra y su franja (mismas reglas que el Semáforo)
+  function tablaEquilibrio() {
+    const F = BD.filter(b => b.target > 0 || b.actual > 0);
+    if (!F.length) return `<article class="mcard"><h3>Todavía no hay nada que equilibrar</h3><p>Cuando registres tus activos en la Tesorería verás aquí cuánto le falta o le sobra a cada parte de tu plan.</p><button type="button" class="mbtn pri" data-go="tes">Ir a la Tesorería</button></article>`;
+    const parte = b => { const m = String(b.name).match(/^(.*?)\s*\((.*)\)\s*$/), base = m ? m[1] : String(b.name), sub = m ? m[2] : (b.items || []).filter(i => i.valor > 0).map(i => i.activo).slice(0, 4).join(', ');
+      const p = base.split(' · '); return p.length > 1 ? [p.slice(1).join(' · '), p[0] + (sub ? ' · ' + sub : '')] : [base, sub]; };
+    const est = b => b.tol == null ? ['Sin franja', 'mu'] : b.state === 'over' || b.state === 'under' ? ['Fuera de franja', 'no'] : b.state === 'near' ? ['Cerca del borde', 'cerca'] : ['En su franja', 'ok'];
+    const fila = b => {
+      const k = ((b.items || [])[0] || {}).key, col = (CLS[k] || {}).color || '#8ab4ff', [nom, sub] = parte(b), [et, cls] = est(b), tiene = b.actual / 100 * model.total;
+      const tol = b.tol == null ? BAND() : +b.tol, W = Math.max(tol * 2.6, 1), lo = b.target - W, x = v => Math.max(0, Math.min(100, (v - lo) / (W * 2) * 100));
+      const falta = b.need, rel = tiene > 0 ? falta / tiene * 100 : null, chico = Math.abs(falta) < 1;
+      return `<tr><td><span class="pl-dot" style="background:${col}"></span>${esc(nom)}<small>${esc(sub)}</small></td>
+        <td data-l="Peso hoy"><span class="v">${pct1(b.actual)}</span></td>
+        <td data-l="Meta"><span class="v">${pct1(b.target)} <span class="pl-mu">${b.tol == null ? '' : '±' + b.tol}</span></span></td>
+        <td data-l="Para equilibrar"><span class="v ${chico ? 'pl-mu' : falta > 0 ? 'pl-falta' : 'pl-sobra'}">${chico ? 'Justo en su meta' : (falta > 0 ? 'Le faltan ' : 'Le sobran ') + money(Math.abs(falta))}${rel != null && !chico ? `<small>${falta > 0 ? '+' : '−'}${Math.abs(rel).toFixed(1)}% de lo que tiene</small>` : ''}</span></td>
+        <td data-l="Franja"><span class="v"><span class="pl-franja" role="img" aria-label="${esc(nom)}: hoy ${pct1(b.actual)}, meta ${pct1(b.target)}"><i class="eje"></i>${b.tol == null ? '' : `<i class="zona" style="left:${x(b.target - tol)}%;width:${x(b.target + tol) - x(b.target - tol)}%"></i>`}<i class="obj" style="left:${x(b.target)}%"></i><i class="yo ${cls}" style="left:${x(b.actual)}%"></i></span></span></td>
+        <td data-l="Estado"><span class="v"><span class="pl-est ${cls}">${et}</span></span></td></tr>`;
+    };
+    const fuera = F.filter(b => b.state === 'over' || b.state === 'under'), conFranja = F.filter(b => b.tol != null);
+    const masFalta = [...F].sort((a, b) => b.need - a.need)[0], porMover = F.reduce((a, b) => a + Math.max(0, b.need), 0);
+    const kpis = [['Partes en su franja', `<span class="${fuera.length ? 'neg' : 'pos'}">${conFranja.length - fuera.length} de ${conFranja.length}</span>`, fuera.length ? 'en la próxima ceremonia se acomodan' : 'no hace falta mover nada'],
+      ['Para quedar exacto en tus metas', money(porMover), 'es lo que les falta, sumado, a las partes que están abajo'],
+      ['Tu próxima aportación', masFalta && masFalta.need > 0 ? esc(parte(masFalta)[0]) : '—', masFalta && masFalta.need > 0 ? `le faltan ${money(masFalta.need)} para su meta` : 'todo está en su meta']];
+    return `<div class="pl-kpis">${kpis.map(([a, b, c]) => `<div><small>${a}</small><b>${b}</b><p>${c}</p></div>`).join('')}</div>
+      <div class="pl-card"><table class="pl-tab"><thead><tr><th>Parte de tu plan</th><th>Peso hoy</th><th>Meta</th><th>Para equilibrar</th><th>Franja</th><th>Estado</th></tr></thead><tbody>${F.map(fila).join('')}</tbody></table></div>
+      <p class="foot">La franja verde es el margen que tú pusiste; la línea dorada, tu meta; el cuadrito, dónde estás hoy. “Le faltan” o “le sobran” es cuánto tendría que cambiar esa parte para quedar justo en su meta. Abajo está el semáforo detallado, instrumento por instrumento.</p>`;
   }
 
   // ---------- Tesorería: misión con su porqué y renta fija valuada hoy ----------
