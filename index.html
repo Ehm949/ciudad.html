@@ -2393,6 +2393,20 @@ function showApp() { $('login').hidden = true; $('app').hidden = false; sessionS
 let viewMode = 'classic';
 function setView() { viewMode = 'classic'; $('classic').hidden = false; resize(); }
 async function loadData() { apply(await api('datos')); }
+// Saldo al día: cada minuto se piden los datos otra vez, en silencio. Los precios vienen de GOOGLEFINANCE en tu hoja,
+// que Google actualiza con hasta ~20 minutos de demora; si nada cambió, no se redibuja nada.
+let ultimoDatos = '';
+setInterval(async () => {
+  try {
+    if (DEMO || !raw || !token || $('app').hidden || document.hidden) return;
+    const a = document.activeElement; if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;   // no interrumpir a quien está escribiendo
+    const pf = $('portafolio'); if (pf && !pf.classList.contains('collapsed') && pf.offsetParent) return;   // formulario de registro abierto
+    const d = await api('datos'), j = JSON.stringify(d);
+    if (!ultimoDatos) { try { ultimoDatos = sessionStorage.getItem('cm_datos') || ''; } catch (_) {} }
+    if (j === ultimoDatos) return;
+    ultimoDatos = j; apply(d); if (window.MAREA) MAREA.render();
+  } catch (_) { /* sin red o sesión vencida: se intenta de nuevo en un minuto */ }
+}, 60000);
 
 let ST = null, MI = null, CE = null, EV = null, firstApply = true;
 function apply(d) {
@@ -7558,7 +7572,9 @@ window.MAREA = (() => {
   put('fundacion', help('fundacion'), B.fund);
   put('mercado', wrap.querySelector('.under'), $('stage'), $('zoominfo'), $('events'), wrap.querySelector('.live'), B.perf, B.ronda, wrap.querySelector('.hud'), $('pfView'), $('districts'));
   put('plano', help('plano'), B.plano, $('bands'));
-  put('tesoreria', help('tesoreria'), B.tes, wrap.querySelector('.two'), $('edSearch'), $('portafolio'));
+  put('tesoreria', help('tesoreria'), B.tes, $('portafolio'));
+  if (wrap.querySelector('.two')) wrap.querySelector('.two').hidden = true;   // misión y racha repetidas: ya están en Fundar y en la barra de arriba
+  if ($('edSearch')) $('edSearch').hidden = true;   // buscador de edificios retirado: menos ruido en la Tesorería
   put('ingresos', help('ingresos'), B.ing, $('prodView'));
   put('ayto', help('ayto'), B.ayto, $('ceremony'), $('metas'), $('cierrePanel'), $('simPanel'), $('sellPanel'));
   put('cartas', B.cartas);
@@ -8103,17 +8119,9 @@ window.MAREA = (() => {
       'Aproximado con los precios de tu hoja el día de cada registro; en renta fija, los intereses sin el dinero que agregaste o sacaste.');
   }
   function rTes() {
-    const mes = mesActual(), ap = claimed('aporte:' + mes), aporto = !!(ST && ST.contribMonths && ST.contribMonths.has(mes)), bono = 10 * Math.min(12, Math.max(1, (ST ? ST.s : 0) + (aporto ? 0 : 1)));
-    let mision = '';
-    if (MI && MI.type === 'obra' && MI.it) mision = `<article class="mcard hl" style="--c:${CLS[MI.it.key].color}"><h3><span class="mbadge">${ico(MI.it.key)}</span>Misión de aportación</h3>
-      <p>Tus metas piden <b>${esc(MI.it.activo)}</b>: aporta unos <b>${money(MI.amt)}</b>.</p><p class="foot"><b>¿Por qué se invierte aquí?</b> ${POR_QUE(MI.it.key)}</p>
-      <div class="mrow"><span>Estado</span><b class="${MI.done ? 'pos' : 'muted'}">${MI.done ? 'Cumplida' : 'Pendiente'}</b></div>
-      <p class="foot">Es una guía para acercarte a tu plan. Los créditos llegan con tu aportación del mes, la hagas donde la hagas.</p></article>`;
-    B.tes.innerHTML = `<div class="mgrid">${mision}<article class="mcard" style="--c:#ff8a6a"><h3><span class="mbadge">${ico('flame')}</span>${term('Racha')} y Tesorería</h3>
-      <div class="mrow"><span>Racha actual</span><b>${ST ? ST.s : 0} ${ST && ST.s === 1 ? 'mes' : 'meses'}</b></div><div class="mrow"><span>Récord</span><b>${ST ? ST.best : 0}</b></div>
-      <div class="mrow"><span>Aportación de ${MESES[new Date().getMonth()]}</span><b class="${aporto ? 'pos' : 'muted'}">${ap ? 'Cobrada · +100 y bono de racha' : aporto ? 'Registrada' : 'Pendiente (+100 y +' + bono + ' de racha)'}</b></div>
-      <p class="foot">Se cobra una vez al mes: registrar más compras ese mes no da más créditos. El bono es de 10 por cada mes seguido, hasta 120.</p>
-      <button type="button" class="mbtn pri" data-reg="">Registrar títulos y saldos</button></article></div>${cambiosCard()}${rfCard()}`;
+    // vista limpia: solo lo necesario para registrar (la racha ya se ve arriba, en la barra de créditos)
+    B.tes.innerHTML = `<div class="mlead mlead-row"><div><h2>Tesorería</h2><p>Aquí apuntas tus títulos y saldos. Con cada registro tu ciudad se pone al día.</p></div>
+      <button type="button" class="mbtn pri" data-reg="">Registrar títulos y saldos</button></div>${cambiosCard()}`;
   }
 
   // ---------- Ingresos ----------
