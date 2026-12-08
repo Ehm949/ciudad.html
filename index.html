@@ -1053,6 +1053,9 @@ details.mcalc p{margin:6px 0 0}
   .pl-tab td:first-child{display:block;font-size:17px;padding-bottom:6px}.pl-tab td:first-child::before{content:none}
   .pl-tab td .v{text-align:right}.pl-franja{width:min(200px,50vw)}
 }
+
+.jglobo .jnota{display:inline-block;margin-top:6px;font-weight:700;font-size:12.5px;color:var(--c,#4fd1b5);text-decoration:underline;text-underline-offset:2px}
+.jglobo .jnota[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -4127,10 +4130,10 @@ const GOV = (() => {
   // ---------- sucesos por tipo de barrio ----------
   const P = {
     fabrica: {
-      up: ['{L} recibió un pedido nuevo y sus obreros sacaron turno extra.', 'Llegó maquinaria nueva a {L}: hoy produjo más que ayer.', 'Los comerciantes del reino compraron más productos de {L}.', '{L} cerró un buen trato con una ciudad vecina.', 'Los ingenieros de {L} mejoraron la línea de producción.'],
-      upBig: ['¡Contrato récord! {L} venderá su producción a todo el reino.', '{L} inauguró una línea nueva y la ciudad salió a celebrar.', 'Un invento de los ingenieros de {L} se volvió la sensación del mercado.', 'Caravanas de compradores hicieron fila frente a {L}.'],
+      up: ['{L} recibió un pedido nuevo y sus obreros sacaron turno extra.', 'Llegó maquinaria nueva a {L}: hoy produjo más que ayer.', 'Los comerciantes del reino pidieron más productos de {L}.', '{L} cerró un buen trato con una ciudad vecina.', 'Los ingenieros de {L} mejoraron la línea de producción.'],
+      upBig: ['¡Contrato récord! {L} surtirá su producción a todo el reino.', '{L} inauguró una línea nueva y la ciudad salió a celebrar.', 'Un invento de los ingenieros de {L} se volvió la sensación del mercado.', 'Caravanas de compradores hicieron fila frente a {L}.'],
       down: ['Se descompuso una máquina en {L} y la producción se frenó un poco.', 'Los proveedores de {L} llegaron tarde por la lluvia.', 'Un pedido de {L} se canceló a última hora.', 'Faltó materia prima en {L} y trabajaron a medio turno.'],
-      downBig: ['Huelga en {L}: los obreros pararon y la producción se detuvo.', 'Un apagón dejó a oscuras a {L} durante horas.', 'Se inundó la bodega de {L}; nadie salió herido, pero hubo pérdidas.', 'Una ciudad vecina dejó de comprarle a {L}.']
+      downBig: ['Huelga en {L}: los obreros pararon y la producción se detuvo.', 'Un apagón dejó a oscuras a {L} durante horas.', 'Se inundó la bodega de {L}; nadie salió herido, pero hubo pérdidas.', 'Una ciudad vecina dejó de hacerle pedidos a {L}.']
     },
     inmueble: {
       up: ['Nuevos inquilinos firmaron contrato en {L}.', 'Las rentas de {L} se cobraron completas y a tiempo.', '{L} se llenó de visitantes.', 'Remodelaron la entrada de {L} y ahora todos quieren estar ahí.'],
@@ -4140,9 +4143,9 @@ const GOV = (() => {
     },
     boveda: {
       up: ['Mercaderes extranjeros pagaron más por las monedas de {L}.', 'Se corrió la voz de que las monedas de {L} son escasas.', 'Un viajero cambió su oro por monedas de {L}.'],
-      upBig: ['¡Fiebre del oro! Todo el reino quiere monedas de {L}.', 'Un rey lejano compró monedas de {L} y el precio se disparó.', 'Los mercaderes hicieron fila toda la noche frente a {L}.'],
+      upBig: ['¡Fiebre del oro! Todo el reino quiere monedas de {L}.', 'Un rey lejano se llevó monedas de {L} y el precio se disparó.', 'Los mercaderes hicieron fila toda la noche frente a {L}.'],
       down: ['Algunos vecinos cambiaron sus monedas de {L} por pan.', 'Rumores en la plaza hicieron dudar de {L}.', 'Los mercaderes pagaron menos por las monedas de {L}.'],
-      downBig: ['Pánico en la plaza: corrió el rumor de monedas falsas en {L}.', 'Una tormenta de miedo sacudió {L} y muchos vendieron.', 'Un mercader grande vació su cofre de {L} de un golpe.']
+      downBig: ['Pánico en la plaza: corrió el rumor de monedas falsas en {L}.', 'Una tormenta de miedo sacudió {L} y muchos salieron corriendo.', 'Un mercader grande vació su cofre de {L} de un golpe.']
     },
     obra: ['La tesorería cobró los intereses del día de {L}: la obra avanzó un poco más.', '{L} sumó un día más de intereses; los albañiles no paran.', 'Otro ladrillo para {L}: los intereses del día ya llegaron.'],
     calm: ['Día tranquilo en {L}: todo siguió igual.', 'Sin novedades en {L}.']
@@ -4202,10 +4205,10 @@ const GOV = (() => {
   // {L} es el lugar de la ciudad ("las fábricas de Estados Unidos", "el barrio de Inmuebles"…); las frases no dependen del género del sujeto.
   const NEWS = {
     fabrica: {
-      up: ['Pedidos nuevos en {L}: los obreros sacaron turno extra.', 'Llegó maquinaria nueva a {L} y la producción subió.', 'Los comerciantes del reino compraron más productos de {L}.', 'Buen día en {L}: se cerraron tratos con ciudades vecinas.', 'Los ingenieros mejoraron las líneas de producción en {L}.'],
+      up: ['Pedidos nuevos en {L}: los obreros sacaron turno extra.', 'Llegó maquinaria nueva a {L} y la producción subió.', 'Los comerciantes del reino pidieron más productos de {L}.', 'Buen día en {L}: se cerraron tratos con ciudades vecinas.', 'Los ingenieros mejoraron las líneas de producción en {L}.'],
       upBig: ['¡Contrato récord para {L}! Venderán su producción a todo el reino.', 'Fiesta en {L}: inauguraron una línea de producción nueva.', 'Caravanas de compradores hicieron fila frente a {L}.', 'Un invento salido de {L} es la sensación del mercado.'],
       down: ['Se descompuso maquinaria en {L} y la producción bajó un poco.', 'Faltó materia prima en {L}: hoy se trabajó a medio turno.', 'Lluvia en los caminos: los proveedores llegaron tarde a {L}.', 'Se cancelaron algunos pedidos en {L}.'],
-      downBig: ['Huelga en {L}: la producción se detuvo.', 'Apagón en {L}: horas sin producir.', 'Una ciudad vecina dejó de comprarle a {L}.', 'Se inundaron bodegas en {L}; no hubo heridos, pero sí pérdidas.']
+      downBig: ['Huelga en {L}: la producción se detuvo.', 'Apagón en {L}: horas sin producir.', 'Una ciudad vecina dejó de hacerle pedidos a {L}.', 'Se inundaron bodegas en {L}; no hubo heridos, pero sí pérdidas.']
     },
     inmueble: {
       up: ['Nuevos inquilinos firmaron contrato en {L}.', 'Las rentas de {L} se cobraron completas y a tiempo.', 'Remodelaron {L} y ahora todos quieren estar ahí.', 'Mucha gente de visita hoy en {L}.'],
@@ -4215,9 +4218,9 @@ const GOV = (() => {
     },
     boveda: {
       up: ['Mercaderes extranjeros pagaron más por las monedas de {L}.', 'Se corrió la voz: las monedas de {L} son escasas.', 'Un viajero cambió su oro de verdad por monedas de {L}.'],
-      upBig: ['¡Fiebre del oro en {L}! Todo el reino quiere monedas.', 'Un rey lejano compró monedas de {L} y el precio se disparó.', 'Los mercaderes hicieron fila toda la noche frente a {L}.'],
+      upBig: ['¡Fiebre del oro en {L}! Todo el reino quiere monedas.', 'Un rey lejano se llevó monedas de {L} y el precio se disparó.', 'Los mercaderes hicieron fila toda la noche frente a {L}.'],
       down: ['Rumores en la plaza hicieron dudar de {L}.', 'Los mercaderes pagaron menos por las monedas de {L}.', 'Algunos vecinos cambiaron sus monedas de {L} por pan.'],
-      downBig: ['Pánico en la plaza: corrió el rumor de monedas falsas en {L}.', 'Una tormenta de miedo sacudió {L} y muchos vendieron.', 'Un mercader grande vació su cofre en {L} de un golpe.']
+      downBig: ['Pánico en la plaza: corrió el rumor de monedas falsas en {L}.', 'Una tormenta de miedo sacudió {L} y muchos salieron corriendo.', 'Un mercader grande vació su cofre en {L} de un golpe.']
     },
     obra: ['La tesorería cobró los intereses del día en {L}: las obras avanzaron.', 'Otro ladrillo para {L}: ya llegaron los intereses del día.', 'Los albañiles no paran en {L}: los intereses siguen llegando.'],
     calm: ['Día tranquilo en {L}: todo siguió igual.', 'Sin novedades en {L}.']
@@ -6174,6 +6177,29 @@ window.VECINOS_UI = (() => {
     else if (chg >= 0.3) e = 'feliz';
     return { e, mood, p: pctS(k === 'RENTA_FIJA' ? Math.max(0, chg) : chg), a: divRec ? ((SHORTN && SHORTN[divRec.activo]) || divRec.activo) : a, tiene: !!items.length };
   }
+  // ---------- noticias reales (Google News, las guarda el servidor cada hora; cada titular sale una sola vez) ----------
+  let REAL = [], realT = 0, VISTAS = {};
+  try { VISTAS = JSON.parse(localStorage.getItem('cm_vistas') || '{}') || {}; } catch (_) { VISTAS = {}; }
+  async function cargarReales() {
+    if (DEMO || !token || Date.now() - realT < 20 * 60e3) return; realT = Date.now();
+    try { const r = await api('noticias'); REAL = (r.noticias || []).filter(n => n && n.titulo && /^https:\/\//.test(n.link)); } catch (_) { /* sin noticias: frases de siempre */ }
+  }
+  const INTRO = {
+    ACCIONES: { up: ['Hoy la bolsa me tiene contenta ({p}). Los periódicos lo explican así:', 'Mis fábricas van {p} hoy. Esto dicen:'], down: ['Hoy mis fábricas van {p}. Esto cuentan los periódicos:', 'Día gris en la bolsa ({p}). La noticia:'], flat: ['Bolsa tranquila hoy. Lo que se comenta:', 'Las fábricas casi no se mueven. Esto dicen:'] },
+    FIBRAS: { up: ['Mis edificios suben {p} hoy. Y de {a} dicen:', 'Buen día en el barrio, mijo ({p}). De {a}:'], down: ['Hoy bajamos {p}, mijo. De {a} se dice:', 'Día flojo ({p}). Esto salió de {a}:'], flat: ['Noticia de {a}, recién salida:', 'De {a} cuentan esto:'] },
+    RENTA_FIJA: { up: ['Obra nueva en el país, como me gusta:', 'Esto se construyó, para que veas:', 'Infraestructura de la buena:'] },
+    BITCOIN: { up: ['¡{p}! ¡KABUM! Esto dicen de bitcoin:', '¡Sube {p}! Los periódicos dicen:'], down: ['Bajamos {p}. Los periódicos dicen:', '¡KABUM al revés! ({p}) La noticia:'], flat: ['Bitcoin quieto, pero se habla de esto:', 'Pocas explosiones hoy. Lo que se comenta:'] }
+  };
+  const realesDe = k => REAL.filter(n => n.barrio === k && !VISTAS[n.link]).sort((a, b) => a.fecha < b.fecha ? 1 : -1);
+  function real(k, s) {
+    const n = realesDe(k)[0]; if (!n) return null;
+    VISTAS[n.link] = Date.now();
+    const ks = Object.keys(VISTAS); if (ks.length > 300) ks.sort((a, b) => VISTAS[a] - VISTAS[b]).slice(0, ks.length - 300).forEach(x => delete VISTAS[x]);
+    try { localStorage.setItem('cm_vistas', JSON.stringify(VISTAS)); } catch (_) {}
+    const I = INTRO[k] || {}, L = I[s.mood] || I.up || [''], a = n.activo ? ((SHORTN && SHORTN[n.activo]) || n.activo) : 'tus FIBRAs';
+    const intro = L[hs(n.link) % L.length].replace(/\{p\}/g, s.p || '').replace(/\{a\}/g, a);
+    return { t: intro + ' «' + n.titulo + '»' + (n.fuente ? ' — ' + n.fuente : ''), link: n.link };
+  }
   // las tres cosas que puede decir un vecino: la noticia del día de su barrio, un capítulo de su novela o cómo se siente
   function noticia(k, s) {
     try {
@@ -6193,7 +6219,7 @@ window.VECINOS_UI = (() => {
   // Calma: los vecinos no interrumpen seguido. Tras un globo automático esperan 70–110 s; si lo cierras tú, 1–2 minutos.
   let quietoHasta = 0;
   const calma = (a, b) => { quietoHasta = Math.max(quietoHasta, Date.now() + (a + Math.random() * (b - a)) * 1000); };
-  function globo() { let g = host.querySelector('#jGlobo'); if (!g) { g = document.createElement('div'); g.id = 'jGlobo'; g.className = 'jglobo'; g.hidden = true; g.innerHTML = '<canvas width="32" height="38"></canvas><div class="jgb"><b></b><p></p></div>'; host.appendChild(g); g.addEventListener('click', () => { ocultar(); calma(60, 120); }); } return g; }
+  function globo() { let g = host.querySelector('#jGlobo'); if (!g) { g = document.createElement('div'); g.id = 'jGlobo'; g.className = 'jglobo'; g.hidden = true; g.innerHTML = '<canvas width="32" height="38"></canvas><div class="jgb"><b></b><p></p><a class="jnota" target="_blank" rel="noopener" hidden>Ver la nota completa ›</a></div>'; host.appendChild(g); g.addEventListener('click', () => { ocultar(); calma(60, 120); }); } return g; }
   function colocar() {
     const g = host && host.querySelector('#jGlobo'); if (!g || g.hidden || !cur || typeof cityZoneScreen !== 'function') return;
     const P = cityZoneScreen(cur), cw = host.clientWidth; if (!P) { g.hidden = true; return; }
@@ -6208,12 +6234,14 @@ window.VECINOS_UI = (() => {
     est[k] = estado(k); const s = est[k]; if (!s.tiene) return;
     if (tipo === 'obra') { s.e = 'orgulloso'; if (window.JOBRA && window.JOBRA.activo) s.a = (SHORTN && SHORTN[window.JOBRA.activo]) || window.JOBRA.activo; }
     const P = V.PERS[k], g = globo();
-    tipo = tipo || (tap ? 'noticia' : ['noticia', 'saga', 'estado'][turno++ % 3]);
-    g.querySelector('b').textContent = P.n; g.querySelector('p').textContent = dicho(k, s, tipo);
+    tipo = tipo || (tap || realesDe(k).length ? 'noticia' : ['noticia', 'saga', 'estado'][turno++ % 3]);
+    const rn = tipo === 'noticia' ? real(k, s) : null, ln = g.querySelector('.jnota');
+    g.querySelector('b').textContent = P.n; g.querySelector('p').textContent = rn ? rn.t : dicho(k, s, tipo);
+    if (ln) { ln.hidden = !rn; if (rn) ln.href = rn.link; else ln.removeAttribute('href'); }
     g.style.setProperty('--c', P.bar); g.dataset.k = k; cur = k; ultimo = k;
     const c = g.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 32, 38); V.cara(k, s.e, 1.1, c);
     g.hidden = false; g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop'); colocar(); seguir();
-    clearTimeout(hideT); hideT = setTimeout(() => { if (cur === k) ocultar(); }, tap ? 14000 : 10000);
+    clearTimeout(hideT); hideT = setTimeout(() => { if (cur === k) ocultar(); }, tap || rn ? 15000 : 10000);
     if (!tap) calma(70 + 10, 110 + 10);   // cuenta desde que sale (10 s visible + la pausa)
   }
   function animar() { const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) return; const t0 = performance.now(); (function fr(now) { if (!host || !document.body.contains(host)) return; const g = host.querySelector('#jGlobo'); if (g && !g.hidden && cur) { const c = g.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 32, 38); V.cara(cur, (est[cur] || {}).e || 'feliz', (now - t0) / 1000, c); } requestAnimationFrame(fr); })(t0); }
@@ -6222,6 +6250,7 @@ window.VECINOS_UI = (() => {
     if (host !== cl) { host = cl; globo(); animar(); }
     if (!listo() || window.JVIS) { ocultar(); return; }
     JORD.forEach(k => { est[k] = estado(k); });
+    cargarReales();
     if (!timer) timer = setInterval(() => {
       if (!host || host.hidden || document.hidden || window.JVIS || window.JQUIET || !listo()) return;
       const r = host.getBoundingClientRect(); if (r.bottom < 40 || r.top > innerHeight - 40) return;
