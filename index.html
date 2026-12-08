@@ -6189,8 +6189,11 @@ window.VECINOS_UI = (() => {
     if (tipo === 'obra') { const L = V.FR[k].obra; return L[Math.floor(Math.random() * L.length)].replace(/\{a\}/g, s.a || 'tu barrio'); }
     return V.frase(k, s.e, { p: s.p, a: s.a });
   }
-  let host = null, cur = null, timer = null, hideT = null, est = {}, turno = 0, ultimo = null, raf = false;
-  function globo() { let g = host.querySelector('#jGlobo'); if (!g) { g = document.createElement('div'); g.id = 'jGlobo'; g.className = 'jglobo'; g.hidden = true; g.innerHTML = '<canvas width="32" height="38"></canvas><div class="jgb"><b></b><p></p></div>'; host.appendChild(g); g.addEventListener('click', ocultar); } return g; }
+  let host = null, cur = null, timer = null, hideT = null, est = {}, turno = 0, ultimo = null, raf = false, saludo = false;
+  // Calma: los vecinos no interrumpen seguido. Tras un globo automático esperan 70–110 s; si lo cierras tú, 1–2 minutos.
+  let quietoHasta = 0;
+  const calma = (a, b) => { quietoHasta = Math.max(quietoHasta, Date.now() + (a + Math.random() * (b - a)) * 1000); };
+  function globo() { let g = host.querySelector('#jGlobo'); if (!g) { g = document.createElement('div'); g.id = 'jGlobo'; g.className = 'jglobo'; g.hidden = true; g.innerHTML = '<canvas width="32" height="38"></canvas><div class="jgb"><b></b><p></p></div>'; host.appendChild(g); g.addEventListener('click', () => { ocultar(); calma(60, 120); }); } return g; }
   function colocar() {
     const g = host && host.querySelector('#jGlobo'); if (!g || g.hidden || !cur || typeof cityZoneScreen !== 'function') return;
     const P = cityZoneScreen(cur), cw = host.clientWidth; if (!P) { g.hidden = true; return; }
@@ -6211,6 +6214,7 @@ window.VECINOS_UI = (() => {
     const c = g.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 32, 38); V.cara(k, s.e, 1.1, c);
     g.hidden = false; g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop'); colocar(); seguir();
     clearTimeout(hideT); hideT = setTimeout(() => { if (cur === k) ocultar(); }, tap ? 14000 : 10000);
+    if (!tap) calma(70 + 10, 110 + 10);   // cuenta desde que sale (10 s visible + la pausa)
   }
   function animar() { const still = matchMedia('(prefers-reduced-motion: reduce)').matches; if (still) return; const t0 = performance.now(); (function fr(now) { if (!host || !document.body.contains(host)) return; const g = host.querySelector('#jGlobo'); if (g && !g.hidden && cur) { const c = g.querySelector('canvas').getContext('2d'); c.clearRect(0, 0, 32, 38); V.cara(cur, (est[cur] || {}).e || 'feliz', (now - t0) / 1000, c); } requestAnimationFrame(fr); })(t0); }
   function pintar() {
@@ -6221,12 +6225,12 @@ window.VECINOS_UI = (() => {
     if (!timer) timer = setInterval(() => {
       if (!host || host.hidden || document.hidden || window.JVIS || window.JQUIET || !listo()) return;
       const r = host.getBoundingClientRect(); if (r.bottom < 40 || r.top > innerHeight - 40) return;
-      if (cur) return;
+      if (cur || Date.now() < quietoHasta) return;
       const cand = JORD.filter(k => est[k] && est[k].tiene && k !== ultimo), peso = k => ['fiesta', 'llorando', 'euforia', 'preocupado'].includes(est[k].e) ? 3 : 1;
       const tot = cand.reduce((a, k) => a + peso(k), 0); let x = Math.random() * tot, k = cand[0]; for (const c of cand) { x -= peso(c); if (x <= 0) { k = c; break; } }
       if (k) hablar(k, false);
     }, 9000);
-    if (!cur) setTimeout(() => { if (!cur && host && !host.hidden) { const k = JORD.filter(k => est[k] && est[k].tiene).sort((a, b) => Math.abs((model.classes[b].chg || 0)) - Math.abs((model.classes[a].chg || 0)))[0]; if (k) hablar(k, false, 'noticia'); } }, 2500);
+    if (!cur && !saludo) setTimeout(() => { if (!cur && !saludo && Date.now() >= quietoHasta && host && !host.hidden) { saludo = true; const k = JORD.filter(k => est[k] && est[k].tiene).sort((a, b) => Math.abs((model.classes[b].chg || 0)) - Math.abs((model.classes[a].chg || 0)))[0]; if (k) hablar(k, false, 'noticia'); } }, 2500);
   }
   return { pintar, hablar, estado, ocultar };
 })();
