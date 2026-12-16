@@ -2531,7 +2531,8 @@ function renderBands() {
 
 function renderEvents() {
   const out = [];
-  BD.filter(b => b.state === 'over' || b.state === 'under').forEach(b => {
+  // los avisos de "arriba/abajo de tu límite" ya no van aquí: ocupaban la pantalla principal y viven en el Plano
+  [].forEach(b => {
     const title = b.state === 'over' ? `${b.name}: arriba de tu límite` : `${b.name}: abajo de tu límite`;
     const msg = b.msg ? esc(b.msg) : b.state === 'over'
       ? `Tiene ${pct1(b.actual)} de la ciudad y el límite que definiste es ${pct1(b.target + b.tol)}.`
@@ -3433,7 +3434,12 @@ function layout() {
   zones = {}; let x = 0;
   const MINB = { ACCIONES: 29, FIBRAS: 17, RENTA_FIJA: 19, BITCOIN: 14 };
   const nB = k => { const c = V.classes[k]; const o = c.items.filter(i => i.valor > 0).length + c.items.filter(i => !(i.valor > 0) && i.objetivo > 0 && !i.retirado).length; return o || Math.min(4, c.items.filter(i => !i.retirado).length); };
-  const ZW = {}; ZO.forEach(k => ZW[k] = LW * Math.max(V.classes[k].pct, MINP) / tot);
+  // ancho de cada barrio: mitad por cuántos edificios tiene y mitad por su peso (con raíz, para que un barrio enorme
+  // no se coma la ciudad); ningún barrio pasa de 42% del ancho
+  const ZW = {}; { const sq = k => Math.sqrt(Math.max(V.classes[k].pct, MINP)), sqT = ZO.reduce((a, k) => a + sq(k), 0) || 1, nT = ZO.reduce((a, k) => a + Math.max(1, nB(k)), 0) || 1;
+    ZO.forEach(k => ZW[k] = LW * (.5 * sq(k) / sqT + .5 * Math.max(1, nB(k)) / nT));
+    for (let p = 0; p < 3; p++) { const big = ZO.filter(k => ZW[k] > LW * .42); if (!big.length) break; const ex = big.reduce((a, k) => a + ZW[k] - LW * .42, 0), rest = ZO.filter(k => !big.includes(k)), rw = rest.reduce((a, k) => a + ZW[k], 0) || 1;
+      big.forEach(k => ZW[k] = LW * .42); rest.forEach(k => ZW[k] += ex * ZW[k] / rw); } }
   for (let p = 0; p < 4; p++) {   // si a un barrio no le caben sus edificios, se le da más ancho y se les quita a los demás
     const need = {}; ZO.forEach(k => need[k] = nB(k) * MINB[k] + 8);
     const fixed = ZO.filter(k => ZW[k] < need[k]); if (!fixed.length) break;
@@ -3453,7 +3459,7 @@ function layout() {
       .concat(c.items.filter(i => !(i.valor > 0) && i.objetivo > 0 && !i.retirado));
     if (!list.length) list = c.items.filter(i => !i.retirado).slice(0, 4);   // barrio sin edificios: se ven sus lotes vacíos
     const inner = zw - 6, n = list.length;
-    RFX = k === 'RENTA_FIJA' && n ? Math.max(1, Math.min(2, inner / n / 42)) : 1;
+    RFX = k === 'RENTA_FIJA' && n ? Math.max(1, Math.min(1.35, inner / n / 42)) : 1;
     if (n) {
       const minW = Math.min(k === 'BITCOIN' ? 12 : 15, inner / n);
       const wt = list.map(it => it.valor > 0 ? Math.max(.22, Math.sqrt(it.valor / gmax)) : .3);
@@ -3464,7 +3470,7 @@ function layout() {
       }
       let bx = x + 3; const row = [];
       list.forEach((it, j) => {
-        const slot = sl[j], hN = Math.sqrt(Math.max(0, it.valor) / gmax);
+        const slot = sl[j], gref = Math.max(Math.max(1, ...c.items.map(i => i.valor || 0)), gmax * .25), hN = Math.min(1, Math.sqrt(Math.max(0, it.valor) / gref));
         const b = { it, x: bx, w: slot, owned: it.valor > 0, kind: kindOf(k, it), top: SHORE - 20, cx: bx + slot / 2 };
         if (!b.owned) b.fw = Math.max(5, Math.round(slot - 2));
         else {
@@ -3982,13 +3988,12 @@ function drawMarks() {
         const on = Math.sin(T * 8) > 0; ctx.fillStyle = on ? 'rgba(255,70,90,.9)' : 'rgba(90,140,255,.9)'; ctx.beginPath(); ctx.arc(cx, yTop - 4, 3.2, 0, 7); ctx.fill();
         const gr = ctx.createRadialGradient(cx, yTop - 4, 0, cx, yTop - 4, 16); gr.addColorStop(0, on ? 'rgba(255,70,90,.45)' : 'rgba(90,140,255,.45)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(cx - 16, yTop - 20, 32, 32);
       }
-      if (al === 'under') {   // cinta y letrero: está abajo de tu límite
-        const ty = yG - Math.min(18, (yG - yTop) * .3);
-        ctx.save(); ctx.beginPath(); ctx.rect(x0 + 1, ty - 3, Math.max(4, bw - 2), 6); ctx.clip();
-        for (let i = -1; i < bw / 6 + 1; i++) { ctx.fillStyle = i % 2 ? '#1a1a1a' : '#ffcc33'; ctx.beginPath(); ctx.moveTo(x0 + i * 6, ty + 3); ctx.lineTo(x0 + i * 6 + 6, ty - 3); ctx.lineTo(x0 + i * 6 + 12, ty - 3); ctx.lineTo(x0 + i * 6 + 6, ty + 3); ctx.fill(); }
+      if (al === 'under' && b.owned) {   // abajo de tu límite: los planos (en línea punteada) de los pisos que le faltan, sobre el techo
+        const gh = Math.max(10, Math.min(26, (yG - yTop) * .32)), gx = x0 + 2, gw = Math.max(6, bw - 4), gy = yTop - gh - 2, pulso = .45 + .25 * Math.sin(T * 2.2);
+        ctx.save(); ctx.globalAlpha = pulso; ctx.strokeStyle = CLS[k].color; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+        ctx.strokeRect(Math.round(gx) + .5, Math.round(gy) + .5, Math.round(gw), Math.round(gh));
+        for (let yy = gy + 6; yy < gy + gh - 2; yy += 6) { ctx.beginPath(); ctx.moveTo(gx + 2, Math.round(yy) + .5); ctx.lineTo(gx + gw - 2, Math.round(yy) + .5); ctx.stroke(); }
         ctx.restore();
-        ctx.fillStyle = '#ffcc33'; ctx.beginPath(); ctx.moveTo(cx, yG - 22); ctx.lineTo(cx + 7, yG - 10); ctx.lineTo(cx - 7, yG - 10); ctx.closePath(); ctx.fill();
-        text('!', cx, yG - 11.5, 9, '#1a1a1a', 'center', 900);
       }
       if (b.owned && EV && (EV.rentAct.has(b.it.activo) || EV.rentCls.has(k))) {   // guirnalda de día de rentas
         const n = Math.max(4, Math.floor(bw / 8));
@@ -4039,7 +4044,8 @@ function drawLabels() {
     z.items.forEach(b => {
       const bw = b.w * s, sel = selected === b.it.activo;
       if (!sel && (bw < (focus ? 34 : 18) || (!focus && (W < 900 || !b.owned)))) return;   // en compu, la vista completa también muestra el % del día
-      const [bx, by] = toS(b.x + b.w / 2, b.top);
+      let [bx, by] = toS(b.x + b.w / 2, b.top);
+      if (b.owned && ALERT.get(b.it.activo) === 'under') { const [, yG] = toS(0, SHORE); by -= Math.max(10, Math.min(26, (yG - by) * .32)) + 4; }   // arriba de los planos punteados
       if (bx < -20 || bx > W + 20) return;
       const up = b.it.cambio_dia >= 0, colC = up ? '#5dd39e' : '#ff7a7a';
       if (sel && b.owned) {   // ficha del edificio que tocaste
