@@ -655,6 +655,19 @@ body.marea header.top .who{order:1}
 .mbtn.mini{min-height:30px;padding:5px 11px;font-size:12.5px;border-radius:999px;background:rgba(255,193,90,.12);border-color:rgba(255,193,90,.45);color:#ffd27a}
 .mbtn.mini:hover{background:rgba(255,193,90,.22)}
 .mfiesta{margin-bottom:12px}
+.mdivh{margin-top:10px}
+.mdivtog{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;border:1px dashed rgba(239,123,108,.45);background:rgba(239,123,108,.07);color:var(--ink,#eef1ff);font:inherit;font-weight:600;font-size:14px;cursor:pointer;text-align:left}
+.mdivtog:hover{background:rgba(239,123,108,.13)}
+.mdivtog small{color:var(--muted);font-weight:400;font-size:12.5px;margin-left:6px}
+.mdivflecha{color:#ef7b6c;font-size:15px}
+.mdivpanel{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#0f1528}
+.mdivq{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a1020;color:inherit;font:inherit;font-size:14px;margin-bottom:6px}
+.mdivq:focus{outline:2px solid rgba(239,123,108,.55);outline-offset:1px}
+.mdivres{font-size:13px;color:var(--muted);padding:6px 2px 2px}
+.mdivres b{color:var(--ink,#eef1ff)}
+.mdivpag{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid var(--line);margin-top:4px;font-size:12.5px;color:var(--muted)}
+.mdivpag .mbtn{white-space:nowrap}
+.mdiv-vacio{font-size:13px;color:var(--muted);margin:8px 2px 0}
 .chips .pxi{display:inline-block;vertical-align:-2px;margin-right:6px;image-rendering:pixelated}
 .frow.propia{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.7fr) 34px}
 .frow.propia .rf_x{padding:0;min-height:36px;height:36px;font-size:18px;line-height:1}
@@ -8194,12 +8207,39 @@ window.MAREA = (() => {
         return `<div class="mli"><span><b>${esc(d.activo)}</b><small>${cuando(d)} · ${det}${d.aprox ? ' · aprox.' : ''}</small></span><span class="n"><span class="pos">+${m2(d.neto)}</span><small>${m4(d.titulos ? d.neto / d.titulos : 0)} por título</small></span></div>`; }).join('')}</div>
       <p class="foot">${isr > 0 ? `Tu casa de bolsa retuvo ${m2(isr)} de ISR del resultado fiscal (30% normalmente). ` : ''}El reembolso de capital no paga impuestos.${rec.some(d => d.aprox) ? ' «aprox.»: calculado con los títulos que tienes hoy porque no hay un registro de antes del pago.' : ''}</p></article>`;
     if (!pag.length && !prox.length) return `<article class="mcard" style="--c:#ef7b6c"><h3>Dividendos y rentas que cobraste</h3><p class="foot">Cuando una FIBRA o un ETF que tienes pague, aquí verás cuánto te tocó por título, cuánto te retuvieron de impuestos y cuánto te llegó.</p></article>`;
+    const mes = hoyS.slice(0, 7), delMes = pag.filter(d => String(d.fecha).startsWith(mes)), antes = pag.filter(d => !String(d.fecha).startsWith(mes));
     const filas = [...prox.map(d => [`${esc(d.activo)} <small class="mpill" style="--c:#8ab4ff">Próximo</small>`, `${fechaL(d.fecha)} · ${titTxt(d.titulos)} títulos · ${tipoDiv(d)}`, `<span class="muted">${m2(d.neto)}</span>`, 'estimado']),
-      ...pag.map(d => [esc(d.activo), `${fechaL(d.fecha)} · ${titTxt(d.titulos)} títulos · ${tipoDiv(d)}${d.nota ? ' · ' + esc(d.nota) : ''}`, `<span class="pos">+${m2(d.neto)}</span>`, `bruto ${m2(d.bruto)}`])];
-    return hoyCard + resumen('#ef7b6c', 'FIBRAS', 'Dividendos y rentas que cobraste', 'Lo que te llegó en los últimos 12 meses',
+      ...ordenDiv(delMes).map(filaDiv)];
+    const ult = ordenDiv(antes)[0], nomMes = MESES[new Date().getMonth()];
+    const vacio = delMes.length ? '' : `<p class="mdiv-vacio">En ${nomMes} todavía no te ha llegado ningún pago.${ult ? ` El último fue de ${esc(ult.activo)} el ${fechaL(ult.fecha)}: <b class="pos">+${m2(ult.neto)}</b>.` : ''}</p>`;
+    const card = resumen('#ef7b6c', 'FIBRAS', 'Dividendos y rentas que cobraste', `Arriba, lo de ${nomMes}. Los totales son de los últimos 12 meses.`,
       [['Te llegó', `<span class="pos">${m2(U.reduce((a, d) => a + d.neto, 0))}</span>`], ['Retenciones', m2(U.reduce((a, d) => a + d.retencion, 0))], ['Pagos', String(U.length)]], filas,
       'Una FIBRA puede pagar resultado fiscal (sale de sus utilidades y paga ISR: tu casa de bolsa retiene normalmente 30%), reembolso de capital (te devuelve parte de tu inversión y no paga impuestos) o las dos cosas. Lo que te llega es el neto.');
+    const hist = !pag.length ? '' : `${vacio}<div class="mdivh">
+      <button type="button" class="mdivtog" data-divtog aria-expanded="${DV.abierto}"><span>${DV.abierto ? 'Ocultar' : 'Ver'} pagos anteriores y buscar <small>${antes.length} ${antes.length === 1 ? 'pago' : 'pagos'}</small></span><span class="mdivflecha">${DV.abierto ? '▴' : '▾'}</span></button>
+      <div class="mdivpanel"${DV.abierto ? '' : ' hidden'}>
+        <input type="search" id="divQ" class="mdivq" placeholder="Busca un activo, por ejemplo: funo" value="${esc(DV.q)}" autocomplete="off" aria-label="Buscar pagos de un activo">
+        <div id="divHist">${divHistHtml()}</div></div></div>`;
+    // el historial va dentro de la tarjeta, antes del texto de abajo
+    return hoyCard + (hist ? card.replace(/(<p class="foot">[^]*<\/p><\/article>)$/, m => hist + m) : card);
   }
+  // historial de pagos: plegado, 10 por página, con buscador por activo
+  const DV = { q: '', p: 0, abierto: false }, DIVP = 10;
+  const ordenDiv = L => [...L].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const filaDiv = d => [esc(d.activo), `${fechaL(d.fecha)} · ${titTxt(d.titulos)} títulos · ${tipoDiv(d)}${d.nota ? ' · ' + esc(d.nota) : ''}`, `<span class="pos">+${m2(d.neto)}</span>`, `bruto ${m2(d.bruto)}`];
+  const normDiv = v => String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+  function divHistHtml() {
+    const mes = ymd(new Date()).slice(0, 7), pag = DIVS().filter(d => !d.proximo), q = normDiv(DV.q);
+    // sin búsqueda: los meses pasados; con búsqueda: todos los pagos de ese activo (también los de este mes)
+    const L = ordenDiv(q ? pag.filter(d => normDiv(d.activo).includes(q)) : pag.filter(d => !String(d.fecha).startsWith(mes)));
+    if (!L.length) return `<p class="mdiv-vacio">${q ? `No encontré pagos de «${esc(DV.q.trim())}». Prueba con parte del nombre, como «funo» o «danhos».` : 'Todavía no hay pagos de meses anteriores.'}</p>`;
+    const np = Math.ceil(L.length / DIVP); DV.p = Math.min(Math.max(0, DV.p), np - 1);
+    const vis = L.slice(DV.p * DIVP, DV.p * DIVP + DIVP), noms = [...new Set(L.map(d => d.activo))];
+    const res = q ? `<div class="mdivres"><b>${noms.length <= 3 ? noms.map(esc).join(', ') : noms.length + ' activos'}</b> · ${L.length} ${L.length === 1 ? 'pago' : 'pagos'} · te llegaron <b class="pos">${m2(L.reduce((a, d) => a + d.neto, 0))}</b>${L.some(d => d.retencion) ? ` · retenciones ${m2(L.reduce((a, d) => a + (d.retencion || 0), 0))}` : ''}</div>` : '';
+    const pie = np < 2 ? '' : `<div class="mdivpag"><button type="button" class="mbtn mini" data-divp="-1"${DV.p === 0 ? ' disabled' : ''}>‹ Más recientes</button><span>${DV.p + 1} de ${np}</span><button type="button" class="mbtn mini" data-divp="1"${DV.p >= np - 1 ? ' disabled' : ''}>Anteriores ›</button></div>`;
+    return res + `<ul class="mlist">${vis.map(filaDiv).map(([a, b, c, d]) => `<li><span><b>${a}</b><small>${b}</small></span><span class="n">${c}<small>${d || ''}</small></span></li>`).join('')}</ul>` + pie;
+  }
+  document.addEventListener('input', e => { if (e.target && e.target.id === 'divQ') { DV.q = e.target.value; DV.p = 0; const h = $('divHist'); if (h) h.innerHTML = divHistHtml(); } });
   function fiesta(d) {
     const L = Array.isArray(d) ? d : [d]; if (!L.length) return;
     const it = model.items.find(i => i.activo === L[0].activo), tot = L.reduce((a, x) => a + x.neto, 0);
@@ -8371,6 +8411,8 @@ window.MAREA = (() => {
     if (d.ronda) { t.setAttribute('aria-checked', 'true'); t.disabled = true; dar(`ronda:${d.ronda}:${lunes()}`); }
     else if (d.plano) { t.disabled = true; dar('plano:' + lunes()); }
     else if (d.calc) aCalculadora(+d.calc);
+    else if (d.divtog !== undefined) { DV.abierto = !DV.abierto; rIng(); if (DV.abierto) { const q = $('divQ'); if (q && matchMedia('(hover:hover)').matches) q.focus({ preventScroll: true }); } }
+    else if (d.divp) { DV.p += +d.divp; const h = $('divHist'); if (h) { h.innerHTML = divHistHtml(); const top = h.closest('.mdivh').getBoundingClientRect().top; if (top < 0) window.scrollBy(0, top - 12); } }
     else if (d.fiesta !== undefined) { if (d.fiesta === 'todos') fiesta(divRecientes()); else { const x = DIVS()[+d.fiesta]; if (x) fiesta(x); } }
     else if (d.salta) saltar(d.salta);
     else if (d.per && !t.disabled) { per = d.per; rPerf(); }
