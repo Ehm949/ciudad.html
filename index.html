@@ -3742,7 +3742,7 @@ const ONDAS = (() => {
    }}
   for(let i=0;i<n*2;i++){const b=(T*(13+i%4*5)+i*47)%170,x=z.x+((i*61+zi*17)%100)/100*z.w+Math.sin(T*2+i)*2;q(g,x,P-b,2,2,'#8fe8ff');q(g,x,P-b,1,1,'#ffffff')}
  }
- const ALI=[['#5cc96e','#d2ff9a','#22683f'],['#a565e6','#f4b8ff','#4d2888'],['#2fbfc0','#b4fff2','#125f70'],['#ff8f52','#ffe39a','#9a4420']],NEG='#150f2a';
+ const ALI=[['#a565e6','#f4b8ff','#4d2888'],['#5cc96e','#d2ff9a','#22683f'],['#ff8f52','#ffe39a','#9a4420'],['#2fbfc0','#b4fff2','#125f70'],['#f0609e','#ffc6de','#8c2456'],['#f2c23e','#fff3b0','#8f6414'],['#4f86f2','#bcd9ff','#213f94']],NEG='#150f2a';
  const disco=(g,x,y,r,c)=>{for(let j=-Math.ceil(r);j<=r;j++){const w=Math.sqrt(Math.max(0,r*r-j*j));if(w>0)q(g,x-w,y+j,Math.max(1,Math.round(w*2)),1,c)}};
  // tentáculo: avanza paso a paso y va girando, así la punta se enrosca de forma natural
  function tenta(g,x,y,ang,L,r0,lado,ph,T,pal,osc,riz=4.6,amp=.55){
@@ -3753,36 +3753,11 @@ const ONDAS = (() => {
   tira(NEG,0,0,[1,1],0);tira(s(c,osc-.24),0,0,[1,0],0);tira(s(c,osc),.18,.12,[.78,0],0);tira(s(c,osc+.28),.45,.2,[.26,0],2.4);
   for(let k=4;k<N-2;k+=3){const [px,py,r,a]=pts[k];if(r<1.7)continue;const nx=px+Math.cos(a)*lado*r*.62,ny=py+Math.sin(a)*lado*r*.62,m=r>4?3:r>2.6?2:1;if(m>2)q(g,nx-m/2-.5,ny-m/2-.5,m+1,m+1,co);q(g,nx-m/2,ny-m/2,m,m,cl)}
  }
- function cara(g,cx,cy,E,T,ph,cl){ // ojos grandes y brillantes; a ratos se cierran de risa
-  const risa=((T+ph)%4.4)>2.5,r=6.4*E,d=12.5*E;
-  for(const l of[-1,1]){const x=cx+l*d;if(risa){for(let i=-Math.round(r);i<=r;i++){const y=cy+2-Math.sqrt(Math.max(0,1-(i/(r+.6))**2))*r*.95;q(g,x+i,y,1,Math.max(2,Math.round(2.4*E)),NEG)}}
-   else{ // ojo oscuro y redondo, con un brillo grande y otro chico
-     const rx=Math.max(2.4,5*E),ry=Math.max(3,6.8*E),mx=Math.sin(T*1.3)*.8*E;for(let j=-Math.ceil(ry);j<=ry;j++){const w=rx*Math.sqrt(Math.max(0,1-(j/(ry+.2))**2));if(w>.4)q(g,x-w,cy+j,Math.max(1,Math.round(w*2)),1,j>ry*.45?'#4b2f8f':j>ry*.1?'#2c1a5c':NEG)}
-     const b=Math.max(2,Math.round(3.4*E));q(g,x-rx*.62+mx,cy-ry*.62,b,b,'#ffffff');if(b>2)q(g,x-rx*.62+mx+1,cy-ry*.62-1,b-2,b+2,'#ffffff');q(g,x+rx*.2+mx,cy+ry*.28,Math.max(1,Math.round(1.8*E)),Math.max(1,Math.round(1.8*E)),'#d9ccff')}
-   for(let j=0;j<3*E;j++)q(g,x+l*4*E-3*E,cy+8.5*E+j,Math.round((6-j)*E),1,'#ff8fb4')}
-  const my=Math.round(cy+7*E),mh=Math.max(3,Math.round((risa?7:4.5)*E)),mw=(risa?6:4.5)*E;for(let j=-1;j<=mh;j++){const w=mw*Math.sqrt(Math.max(0,1-(Math.max(0,j)/(mh+.4))**2));q(g,cx-w-1,my+j,Math.round(w*2)+2,1,NEG)}for(let j=0;j<mh;j++){const w=mw*Math.sqrt(Math.max(0,1-(j/(mh+.2))**2))-.4;if(w>0)q(g,cx-w,my+j,Math.round(w*2),1,j>mh*.5?'#ff6f92':'#5a1234')}
- }
- const MANTO={};
- function manto(g,cx,by,R,H,pal,T){ // cabeza alta tipo pulpo: ancha arriba, cintura abajo
-  const [c,cl,co]=pal,an=v=>v<.5?Math.sqrt(Math.max(0,1-((.5-v)/.5)**2)):1-(v-.5)**1.6*.75,top=by-H;
-  const HR=Math.round(H),RR=Math.round(R*2)/2,k=c+HR+'|'+RR;let m=MANTO[k];
-  if(!m){m=MANTO[k]=document.createElement('canvas');const W=Math.ceil(RR)*2+8;m.width=W;m.height=HR+6;const o=m.getContext('2d');((g,cx,top,H,R)=>{
-  for(let j=-1;j<=H;j++){const w=an(Math.max(.004,j/H))*R+1.2;q(g,cx-w,top+j,Math.round(w*2),1,NEG)}
-  for(let j=0;j<=H;j++){const v=j/H,w=an(Math.max(.004,v))*R;for(let i=-Math.floor(w);i<=w;i++){const l=(-i/R)*.42+(.42-Math.min(v,.6))*.75+(((i+j)&1)?.05:-.05);q(g,cx+i,top+j,1,1,s(c,l>.52?.42:l>.24?.2:l>-.1?0:l>-.34?-.16:-.32))}}
-  })(o,W/2,3,HR,RR)}
-  g.drawImage(m,Math.round(cx-m.width/2),Math.round(top-3));
-  [[-.48,.2,.13],[-.2,.1,.08],[.36,.17,.11],[.6,.36,.07],[-.7,.42,.07]].forEach(([a,b,r],k)=>{disco(g,cx+a*R,top+b*H,r*R+.6,s(c,-.2));disco(g,cx+a*R,top+b*H,r*R,Math.sin(T*3+k*1.3)>.2?cl:s(c,.45))});
- }
- function lugar(z,E,zi){const L=(z.items||[]).filter(b=>b.owned&&b.top<P),techo=x=>Math.min(P-40,...L.filter(b=>b.x<x+15*E&&b.x+b.w>x-15*E).map(b=>b.top));let x=z.x+z.w/2,m=-1e9;for(let f=.3;f<=.701;f+=.04){const c=z.x+z.w*f,v=techo(c)-Math.abs(f-.5)*26;if(v>m){m=v;x=c}}
-  const by0=P-26,by=Math.max(40+76*E,Math.min(by0,techo(x)-(zi===2?41:13)+15*E));return{x,by,alza:by0-by}}
- const PULPO_T=[[-.46,102,9,-.22],[-.31,132,11,-.1],[-.15,150,10,-.12],[.17,146,10,.14],[.32,134,11,.08],[.46,106,9,.2]];
- function pulpoA(g,z,zi,T){ // se asoma detrás de los edificios; los tentáculos salen del suelo a los lados
-  const pal=ALI[zi%4],E=Math.max(.5,Math.min(1.1,z.w/175)),salto=Math.abs(Math.sin(T*2.6)),sit=lugar(z,E,zi),cx=sit.x+Math.sin(T*1.3)*3*E,ts=z.w<90?PULPO_T.filter((_,i)=>i===1||i===4):PULPO_T;
-  ts.forEach(([f,L,r,a],i)=>tenta(g,z.x+z.w*(.5+f),P+4,a,(L+sit.alza*.55)*(.62+.38*E),r*E,f<0?-1:1,i*1.25,T,pal,i%2?0:-.14));
-  const R=31*E,H=(76+salto*5)*E,by=sit.by-salto*6*E;
-  for(let y=Math.round(by-8*E);y<P;y++){const u=(y-by)/(P-by),w=R*(.62+Math.max(0,u)*.35);q(g,cx-w-1,y,Math.round(w*2)+2,1,NEG);const n=6,a=w*2/n;for(let i=0;i<n;i++)q(g,cx-w+i*a,y,Math.ceil(a),1,s(pal[0],.04-i*.055))}
-  manto(g,cx,by,R,H,pal,T);cara(g,cx,by-H*.4,E,T,zi,pal[1]);
-  for(const l of[-1,1]){const x=cx+l*R*.42,y=by-H+3*E;for(let k=0;k<13*E;k++)q(g,x+l*k*.4+Math.sin(T*5+k*.25)*k*.1,y-k,2,1,k%4<1?pal[1]:pal[2]);const ax=x+l*13*E*.4+Math.sin(T*5+3*E)*1.3*E,ay=y-14*E;g.globalAlpha=.3;disco(g,ax,ay,5.5*E,pal[1]);g.globalAlpha=1;disco(g,ax,ay,3.4*E,NEG);disco(g,ax,ay,2.5*E,Math.sin(T*6+l)>0?'#fffbd0':pal[1])}
+ function tentaculos(g,z,zi,T){ // salen del suelo detrás de los edificios, cada uno de un color, y ondean contentos
+  const n=Math.max(2,Math.min(9,Math.round(z.w/25))),L=[];
+  for(let i=0;i<n;i++){const h=(i*5+zi*3)%7,lado=(i+zi)%2?1:-1;L.push([z.x+z.w*(i+.5)/n,118+h*8,4.6+(i*3+zi)%4*.5,lado,i*1.35+zi*.8,ALI[(i*3+zi*2)%7],i%2])}
+  // primero los de atrás, un poco más oscuros y altos; luego los de enfrente
+  for(const fondo of[1,0])L.forEach(([x,largo,r,lado,ph,pal,f])=>{if(f===fondo)tenta(g,x,P+4,-lado*.1,largo+(f?22:0),r*(f?.88:1),lado,ph,T,pal,f?-.12:0,4.9,.5)});
  }
  // ---------- bobinas que atraen rayos. Cada CICLO segundos: carga, truenos, la energía baja y los edificios brillan ----------
  const AZ='#5fc4ff',BL='#f4fdff',O={ciclo:60,t0:0,quieto:false};
@@ -3824,7 +3799,7 @@ const ONDAS = (() => {
  function sobrecarga(g,z,zi,T,luz,halo,edif){const k=sobre(T,zi);if(k<=.01)return;g.save();g.beginPath();g.rect(z.x,0,z.w,P);g.clip();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;
   g.globalAlpha=k*.32;g.drawImage(edif,0,0,640,270);g.globalAlpha=k;g.drawImage(halo,0,0,640,270);g.drawImage(halo,0,0,640,270);g.imageSmoothingEnabled=false;g.drawImage(luz,0,0,640,270);g.drawImage(luz,0,0,640,270);g.restore();
   for(let i=0;i<z.w/9;i++){const v=(T*1.7+ruido(i,7)*3+9)%1;if(v>k)continue;const x=z.x+(ruido(i,Math.floor(T*1.7+ruido(i,7)*3+9))*.5+.5)*z.w,y=P-12-v*46;q(g,x,y,1,3,BL);q(g,x-1,y+1,3,1,AZ)}}
- return{reino:banderas,mar:algas,marte:pulpoA,vapor:tesla,sobrecarga,op:O}
+ return{reino:banderas,mar:algas,marte:tentaculos,vapor:tesla,sobrecarga,op:O}
 })();
 
 // Se dibuja a unas 18 imágenes por segundo en un lienzo aparte: se ve igual de vivo y gasta mucho menos
