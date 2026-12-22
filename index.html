@@ -3742,23 +3742,7 @@ const ONDAS = (() => {
    }}
   for(let i=0;i<n*2;i++){const b=(T*(13+i%4*5)+i*47)%170,x=z.x+((i*61+zi*17)%100)/100*z.w+Math.sin(T*2+i)*2;q(g,x,P-b,2,2,'#8fe8ff');q(g,x,P-b,1,1,'#ffffff')}
  }
- const ALI=[['#a565e6','#f4b8ff','#4d2888'],['#5cc96e','#d2ff9a','#22683f'],['#ff8f52','#ffe39a','#9a4420'],['#2fbfc0','#b4fff2','#125f70'],['#f0609e','#ffc6de','#8c2456'],['#f2c23e','#fff3b0','#8f6414'],['#4f86f2','#bcd9ff','#213f94']],NEG='#150f2a';
  const disco=(g,x,y,r,c)=>{for(let j=-Math.ceil(r);j<=r;j++){const w=Math.sqrt(Math.max(0,r*r-j*j));if(w>0)q(g,x-w,y+j,Math.max(1,Math.round(w*2)),1,c)}};
- // tentáculo: avanza paso a paso y va girando, así la punta se enrosca de forma natural
- function tenta(g,x,y,ang,L,r0,lado,ph,T,pal,osc,riz=4.6,amp=.55){
-  const N=Math.round(L*.62),pts=[],[c,cl,co]=pal;let a0=ang;
-  for(let k=0;k<=N;k++){const u=k/N,e=Math.max(0,(u-.58)/.42);const a=a0+Math.sin(u*4.6-T*3.4+ph)*amp*(.25+u)+lado*Math.pow(e,1.35)*(riz+Math.sin(T*3.4+ph)*.7);
-   const r=Math.max(1.2,r0*Math.pow(1-u,.72)+.9);pts.push([x,y,r,a]);x+=Math.sin(a)*L/N*(1-e*.35);y-=Math.cos(a)*L/N*(1-e*.35)}
-  const tira=(c,dx,dy,k,m)=>{g.fillStyle=c;for(const p of pts){if(p[2]<m)continue;const r=p[2]*k[0]+k[1],x=p[0]-p[2]*dx,y=p[1]-p[2]*dy;for(let j=-Math.ceil(r);j<=r;j++){const w=Math.sqrt(Math.max(0,r*r-j*j));if(w>0)g.fillRect(Math.round(x-w),Math.round(y+j),Math.max(1,Math.round(w*2)),1)}}};
-  tira(NEG,0,0,[1,1],0);tira(s(c,osc-.24),0,0,[1,0],0);tira(s(c,osc),.18,.12,[.78,0],0);tira(s(c,osc+.28),.45,.2,[.26,0],2.4);
-  for(let k=4;k<N-2;k+=3){const [px,py,r,a]=pts[k];if(r<1.7)continue;const nx=px+Math.cos(a)*lado*r*.62,ny=py+Math.sin(a)*lado*r*.62,m=r>4?3:r>2.6?2:1;if(m>2)q(g,nx-m/2-.5,ny-m/2-.5,m+1,m+1,co);q(g,nx-m/2,ny-m/2,m,m,cl)}
- }
- function tentaculos(g,z,zi,T){ // salen del suelo detrás de los edificios, cada uno de un color, y ondean contentos
-  const n=Math.max(2,Math.min(9,Math.round(z.w/25))),L=[];
-  for(let i=0;i<n;i++){const h=(i*5+zi*3)%7,lado=(i+zi)%2?1:-1;L.push([z.x+z.w*(i+.5)/n,118+h*8,4.6+(i*3+zi)%4*.5,lado,i*1.35+zi*.8,ALI[(i*3+zi*2)%7],i%2])}
-  // primero los de atrás, un poco más oscuros y altos; luego los de enfrente
-  for(const fondo of[1,0])L.forEach(([x,largo,r,lado,ph,pal,f])=>{if(f===fondo)tenta(g,x,P+4,-lado*.1,largo+(f?22:0),r*(f?.88:1),lado,ph,T,pal,f?-.12:0,4.9,.5)});
- }
  // ---------- bobinas que atraen rayos. Cada CICLO segundos: carga, truenos, la energía baja y los edificios brillan ----------
  const AZ='#5fc4ff',BL='#f4fdff',O={ciclo:60,t0:0,quieto:false};
  const ruido=(k,n)=>{const x=Math.sin(k*127.1+n*311.7)*43758.5453;return(x-Math.floor(x))*2-1};
@@ -3799,7 +3783,39 @@ const ONDAS = (() => {
  function sobrecarga(g,z,zi,T,luz,halo,edif){const k=sobre(T,zi);if(k<=.01)return;g.save();g.beginPath();g.rect(z.x,0,z.w,P);g.clip();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;
   g.globalAlpha=k*.32;g.drawImage(edif,0,0,640,270);g.globalAlpha=k;g.drawImage(halo,0,0,640,270);g.drawImage(halo,0,0,640,270);g.imageSmoothingEnabled=false;g.drawImage(luz,0,0,640,270);g.drawImage(luz,0,0,640,270);g.restore();
   for(let i=0;i<z.w/9;i++){const v=(T*1.7+ruido(i,7)*3+9)%1;if(v>k)continue;const x=z.x+(ruido(i,Math.floor(T*1.7+ruido(i,7)*3+9))*.5+.5)*z.w,y=P-12-v*46;q(g,x,y,1,3,BL);q(g,x-1,y+1,3,1,AZ)}}
- return{reino:banderas,mar:algas,marte:tentaculos,vapor:tesla,sobrecarga,op:O}
+ return{reino:banderas,mar:algas,vapor:tesla,sobrecarga,op:O}
+})();
+
+// ================= Tentáculos de la colonia espacial: base gruesa y oscura, punta fina que brilla =================
+// Lienzo al doble de fino. Los colores se calculan una sola vez y se escriben directo en la imagen, para que sea ligero.
+const TENT = (() => {
+ const W=1280,H=412,NU=48,NL=15,hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d',{willReadFrequently:true}),im=g.createImageData(W,H),D=new Uint32Array(im.data.buffer);
+ const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v=>(v/16-.5)*.16);
+ const PAL=[['#120c2c','#33286e','#54e6e0','#a8fff4'],['#160c2e','#472a78','#ff7ad0','#ffc4ee'],['#100e2e','#2b3580','#8fa8ff','#d4deff']].map(p=>p.map(hx)),u32=c=>(255<<24|Math.round(c[2])<<16|Math.round(c[1])<<8|Math.round(c[0]))>>>0;
+ // tabla de colores: altura x luz x parte (piel, piel de adentro, ventosa, hoyo de la ventosa, mancha)
+ const TAB=[0,1].map(f=>PAL.map(p0=>{const p=f?p0.map((c,i)=>mix(c,[34,14,40],i<3?.3:.38)):p0,[c0,c1,c2,cv2]=p,neg=mix(c0,[6,4,18],.6),t=new Uint32Array(NU*NL*5);
+  for(let a=0;a<NU;a++){const u=a/NU,b=u<.5?mix(c0,c1,Math.min(1,u*2.1)):mix(c1,c2,Math.pow((u-.5)*2,.9));for(let l=0;l<NL;l++){const z=(l-7)/6,o=(a*NL+l)*5,c=z>0?mix(b,c2,Math.min(1,z*.55*(.55+u*.6))):mix(b,neg,Math.min(.8,-z)),n=mix(c,cv2,.16+.1*u);t[o]=u32(c);t[o+1]=u32(n);t[o+2]=u32(mix(mix(b,cv2,.62+.3*u),cv2,z>0?.4:0));t[o+3]=u32(mix(c1,neg,.35));t[o+4]=u32(mix(c,c2,.3))}}
+  return{t,neg:u32(neg),luz:p0[2],f}}));
+ const BR={};const brillo=c=>{const k=c.join();if(BR[k])return BR[k];const o=BR[k]=document.createElement('canvas');o.width=o.height=48;const q=o.getContext('2d'),r=q.createRadialGradient(24,24,0,24,24,24);r.addColorStop(0,`rgba(${k},.75)`);r.addColorStop(.35,`rgba(${k},.26)`);r.addColorStop(1,`rgba(${k},0)`);q.fillStyle=r;q.fillRect(0,0,48,48);return o};
+ const DS=.7,BUF=new Float32Array(4*700);
+ function camino(x,L,r0,lado,ph,T,vel){ // una onda viaja de la base a la punta; el rizo se abre y se cierra despacio
+  const N=Math.min(699,Math.round(L/DS));let X=x,Y=H+6,a=-lado*.06+Math.sin(T*.43*vel+ph)*.07;
+  const riz=(3.7+Math.sin(T*.61*vel+ph*1.7)*1.15+Math.sin(T*.27+ph*2.9)*.6)*lado,A=1.45+Math.sin(T*.21+ph)*.3;
+  for(let k=0;k<N;k++){const u=k/N,e=u<.5?0:(u-.5)/.5;a+=(A*u*(1-.35*u)*(Math.sin(u*5.2-T*1.15*vel+ph)*1.9+Math.sin(u*9.1-T*1.83*vel+ph*2.3)*.75)+riz*3.7*e*e*(1.15-.25*e))*DS/L;
+   X+=Math.sin(a)*DS;Y-=Math.cos(a)*DS;const o=k*4;BUF[o]=X;BUF[o+1]=Y;BUF[o+2]=a;BUF[o+3]=Math.max(.8,(r0*(Math.pow(1-u,1.08)*.93+.07)+r0*.22*Math.exp(-u*14))*(1+.035*Math.sin(u*16-T*2.1*vel+ph)))}
+  return N}
+ function dibuja(N,lado,ph,P){const t=P.t;
+  for(let k=0;k<N;k+=2){const o=k*4,r=BUF[o+3]+1.5,ca=Math.cos(BUF[o+2]),sa=Math.sin(BUF[o+2]);for(const w of[-r,-r+.8,r-.8,r]){const x=(BUF[o]+ca*w)|0,y=(BUF[o+1]+sa*w)|0;if(x>=0&&y>=0&&x<W&&y<H)D[y*W+x]=P.neg}}
+  let sig=8,vs=-99,vr=1;
+  for(let k=0;k<N;k++){const o=k*4,u=k/N,X=BUF[o],Y=BUF[o+1],ca=Math.cos(BUF[o+2]),sa=Math.sin(BUF[o+2]),r=BUF[o+3],s=k*DS;if(s>=sig){vs=sig;vr=Math.max(1.1,r*.36);sig+=vr*2.5+1}
+   const fila=((u*NU)|0)*NL,du=(s-vs-vr)/vr,du2=du*du,m0=Math.sin(s*.21+ph*5);
+   for(let v=-r;v<=r;v+=.62){const x=(X+ca*v)|0,y=(Y+sa*v)|0;if(x<0||y<0||x>=W||y>=H)continue;const w=v/r,wi=w*lado;let z=.62-Math.abs(w+.32)*.85-(w>0?w*.18:0)+BAY[(y&3)*4+(x&3)];z=Math.round(z*6)+7;if(z<0)z=0;else if(z>14)z=14;
+    let q=0;if(wi>.38&&r>1.6)q=1;if(r>1.7&&du2<1&&wi>.1){const dv=(wi-.62)*r/vr,d=du2+dv*dv*1.5;if(d<1)q=d<.22&&vr>2.2?3:2}else if(wi<-.05&&r>4&&m0+Math.sin(s*.13+w*5+ph)>1.35)q=4;
+    D[y*W+x]=t[(fila+z)*5+q]}}}
+ return{lienzo:cv,pinta(zonas,T){D.fill(0);const punta=[];
+  zonas.forEach(([z,zi])=>{const n=Math.max(2,Math.min(7,Math.round(z.w/32)));for(const f of[1,0])for(let i=0;i<n;i++){if(i%2!==f)continue;const h=(i*5+zi*3)%7,m=(i+.5)/n,lado=m<.5?-1:1,ph=i*2.4+zi*1.3,P=TAB[f][(i*2+zi)%3],N=camino((z.x+z.w*m)*2,(128+h*9)*2*(f?1.1:1),(8.6+(i*3+zi)%4*.8)*2*(f?.82:1),lado,ph,T,.9+((i*7+zi)%5)*.06);dibuja(N,lado,ph,P);for(const k of[.86,.97]){const o=((N*k)|0)*4;punta.push([BUF[o],BUF[o+1],P,k])}}});
+  g.putImageData(im,0,0);g.globalCompositeOperation='lighter';punta.forEach(([x,y,P,k],i)=>{g.globalAlpha=(P.f?.4:.8)*(.75+.25*Math.sin(T*1.9+i));const d=k>.9?40:52;g.drawImage(brillo(P.luz),x-d/2,y-d/2,d,d)});g.globalCompositeOperation='source-over';g.globalAlpha=1;return cv}}
 })();
 
 // Se dibuja a unas 18 imágenes por segundo en un lienzo aparte: se ve igual de vivo y gasta mucho menos
@@ -3810,6 +3826,10 @@ function drawOndas(g) {
   const key = TEMA.id + L.map(([z, zi]) => zi + ':' + Math.round(z.x) + ',' + Math.round(z.w)).join('|');
   if (TEMA.id !== onId) { onId = TEMA.id; ONDAS.op.t0 = T + 5; }          // primer trueno a los 5 segundos; luego, uno por minuto
   ONDAS.op.quieto = reduce;
+  if (TEMA.id === 'marte') {
+    if (key !== onKey || T - onT > .038 || T < onT) { onKey = key; onT = T; TENT.pinta(L, T); }
+    g.imageSmoothingEnabled = TEMA.K !== 2; g.drawImage(TENT.lienzo, 0, 0, 640, 206); g.imageSmoothingEnabled = false; return;
+  }
   if (key !== onKey || T - onT > .055 || T < onT) { onKey = key; onT = T; onc.globalAlpha = 1; onc.clearRect(0, 0, 640, 206); L.forEach(([z, zi]) => { onc.save(); ONDAS[TEMA.id](onc, z, zi, T); onc.restore(); }); }
   g.drawImage(ONC, 0, 0);
 }
