@@ -6435,7 +6435,7 @@ window.MENU = (() => {
 })();
 
 
-// ================= Ciudad Marea: menú lateral, Fundación, Ronda del mercado y Créditos de Marea =================
+// ================= Ciudad Marea: menú lateral, Fundación y Créditos de Marea =================
 // Va encima de la ciudad que ya existe (la escena no cambia). Reacomoda los paneles en pantallas nuevas.
 // Los créditos se guardan en el USUARIO (Marea.gs); el servidor decide cuánto vale cada acción.
 // ================= Vecinos: los representantes de cada barrio =================
@@ -7262,7 +7262,7 @@ chart:['x...........','x.........o.','x........##.','x.......#...','x....#.#....
     b.innerHTML = `<div class="mlead"><h2>Sobres de cartas</h2><p>Ábrelos para descubrir cómo ganan dinero las empresas, los edificios de tus FIBRAs, las obras de México y los secretos del bitcoin.</p></div>
       <article class="mcard" style="--c:#ffc46b"><div class="jsob"><b>${g || precio}</b><span>${g ? (g === 1 ? 'sobre gratis de bienvenida' : 'sobres gratis de bienvenida') + ': elige cuál' : 'créditos por sobre' + (EM() ? ` · tienes ${EM().creditos.toLocaleString('es-MX')}` : '')}</span></div>
       <div class="jpacks">${Object.keys(SETS).map(k => `<button type="button" class="jpack" data-jpack="${k}" ${n ? '' : 'disabled'} aria-label="Abrir sobre ${SETS[k].n}${g ? ' (gratis)' : ', ' + precio + ' créditos'}">${foil(k)}<span class="cnt">${mazo(k).filter(c => own.has(c.id)).length}/${mazo(k).length} cartas</span></button>`).join('')}</div>
-      <p class="foot">${g ? 'Empiezas con 4 sobres de regalo.' : n ? `Te alcanza para ${n} ${n === 1 ? 'sobre' : 'sobres'}.` : `Te faltan ${(precio - (EM() ? EM().creditos % precio : 0)).toLocaleString('es-MX')} créditos para el siguiente sobre: aporta este mes y recorre tus barrios.`} Después de los 4 de regalo, cada sobre cuesta ${precio} créditos. El álbum se guarda en tu usuario.</p></article>
+      <p class="foot">${g ? 'Empiezas con 4 sobres de regalo.' : n ? `Te alcanza para ${n} ${n === 1 ? 'sobre' : 'sobres'}.` : `Te faltan ${(precio - (EM() ? EM().creditos % precio : 0)).toLocaleString('es-MX')} créditos para el siguiente sobre: aporta este mes y revisa tu Plano cada semana.`} Después de los 4 de regalo, cada sobre cuesta ${precio} créditos. El álbum se guarda en tu usuario.</p></article>
       <article class="mcard jalb" style="--c:${SETS[curSet].c}"><h3>Tu álbum <span class="foot" style="font-weight:500">${totOwn} de ${tot} cartas</span></h3>
       <div class="jchips">${Object.keys(SETS).map(k => `<button type="button" class="jchip" style="--c:${SETS[k].c}" aria-pressed="${k === curSet}" data-jset="${k}">${SETS[k].sh} <span class="mono">${mazo(k).filter(c => own.has(c.id)).length}/${mazo(k).length}</span></button>`).join('')}</div>
       <div class="jprog" style="--c:${SETS[curSet].c}"><i style="width:${nOwn / L.length * 100}%"></i></div>
@@ -8063,9 +8063,9 @@ window.MAREA = (() => {
   const help = () => null;   // la ayuda de cada pantalla ahora sale con el botón "¿Qué es esto?" del encabezado
   const put = (id, ...els) => els.filter(Boolean).forEach(e => S[id].appendChild(e));
   const box = id => { const e = mk('div', 'mbox'); e.id = id; return e; };
-  const B = { fund: box('mFund'), perf: box('mPerf'), ronda: box('mRonda'), plano: box('mPlano'), tes: box('mTes'), ing: box('mIng'), ayto: box('mAyto'), log: box('mLog'), cartas: box('mCartas'), simula: box('mSimula'), graf: box('mGraf') };
+  const B = { fund: box('mFund'), perf: box('mPerf'), plano: box('mPlano'), tes: box('mTes'), ing: box('mIng'), ayto: box('mAyto'), log: box('mLog'), cartas: box('mCartas'), simula: box('mSimula'), graf: box('mGraf') };
   put('fundacion', help('fundacion'), B.fund);
-  put('mercado', wrap.querySelector('.under'), $('stage'), $('zoominfo'), $('events'), wrap.querySelector('.live'), B.perf, B.ronda, wrap.querySelector('.hud'), $('pfView'), $('districts'));
+  put('mercado', wrap.querySelector('.under'), $('stage'), wrap.querySelector('.hud'), $('zoominfo'), $('events'), wrap.querySelector('.live'), B.perf, $('pfView'), $('districts'));
   put('plano', help('plano'), B.plano, $('bands'));
   put('tesoreria', help('tesoreria'), B.tes, $('portafolio'));
   if (wrap.querySelector('.two')) wrap.querySelector('.two').hidden = true;   // misión y racha repetidas: ya están en Fundar y en la barra de arriba
@@ -8096,7 +8096,7 @@ window.MAREA = (() => {
     return null;   // racha:, firme:… los calcula el servidor
   };
   const FUENTES = () => [['Aportación del mes', '100', 'Una vez al mes, la primera vez que registras una compra que suba tu inversión'], ['Bono de racha', '10 por mes', 'Por cada mes seguido aportando, hasta 12 meses (120)'],
-    ['Recorrido de los barrios', '2 por barrio', 'Cada semana, hasta 10'], ['Revisión del Plano', '10', 'Una vez por semana'], ['Mano firme', '50, 100, 150…', 'Cuando tu ciudad cae 10%, 20%, 30%… desde su máximo y no vendes'],
+    ['Revisión del Plano', '10', 'Una vez por semana'], ['Mano firme', '50, 100, 150…', 'Cuando tu ciudad cae 10%, 20%, 30%… desde su máximo y no vendes'],
     ['Ceremonia en balance', '80', 'En ' + mesesCeremonia() + ', si todos los barrios están dentro de su banda'], ['Visitar a un amigo', '10', 'Una vez por semana'], ['Duelos de cartas', '30 + 30', 'Muy pronto: por completar y por ganar']];
   const fechasUdi = () => has() ? model.items.filter(i => i.key === 'RENTA_FIJA' && /udi/i.test(i.activo) && i.pos && i.pos.actualizado).map(i => i.pos.actualizado) : [];
   // demo: la caída se mide con la serie mensual sin aportaciones (rendDesde), igual que el servidor con la diaria
@@ -8364,9 +8364,8 @@ window.MAREA = (() => {
     await g; repintar(); auto();
   }
 
-  // ---------- Mercado: cómo le ha ido a tu ciudad + Ronda ----------
+  // ---------- Mercado: cómo le ha ido a tu ciudad ----------
   const umbral = k => num(J.umbral_tormenta_pct, 2) * (k === 'BITCOIN' ? 2.5 : 1);
-  const REG = { EXP: ['Mercado expansivo', '#5dd39e', '▲'], LAT: ['Mercado lateral', '#9ba6c6', '■'], BAJ: ['Periodo bajista', '#ff9b6b', '▼'], TOR: ['Tormenta', '#ff7a7a', '⚡'], REC: ['Recuperación', '#ffc46b', '◢'], INT: ['Intereses del día', '#4fc3b0', '●'], HUB: ['Centro de mando', '#8ab4ff', '◆'], VAC: ['Terreno baldío', '#9ba6c6', '·'] };
   // rendimiento mensual de cada barrio sin contar aportaciones, con las fotos del Historial
   function serieMeses() {
     const rows = hist(); if (!rows.length) return [];
@@ -8467,28 +8466,6 @@ window.MAREA = (() => {
         ${barrios.map(k => { const v = val(per, k); return `<div class="mrow"><span><span style="color:${CLS[k].color}">●</span> ${CLS[k].scene}</span><b class="${v >= 0 ? 'pos' : 'neg'}">${pc(v, 1)}</b></div>`; }).join('')}</div>${chart || '<p class="foot">El día de hoy: el cambio de precio de cada edificio desde el cierre de ayer.</p>'}</div>
       ${sin}<p class="foot">${pie}</p></article>`;
   }
-  function regimen(k) {
-    if (k === 'BOLSA') return 'HUB'; if (!(model.classes[k].valor > 0)) return 'VAC'; if (k === 'RENTA_FIJA') return 'INT';
-    const t = model.classes[k].chg, pts = serieMeses(), m = pts.length >= 2 ? rendDesde(pts, pts.length - 2, k) : 0, prev = pts.length >= 3 ? rendDesde(pts.slice(0, -1), pts.length - 3, k) : 0;
-    if (t <= -umbral(k)) return 'TOR'; if (t <= -1 || m <= -5) return 'BAJ'; if (prev <= -3 && m > 0 && t >= 0) return 'REC'; if (t >= 1 || m >= 3) return 'EXP'; return 'LAT';
-  }
-  function rRonda() {
-    const sem = lunes(), ks = ['BOLSA', ...ORDER], hechos = ks.filter(k => claimed(`ronda:${k}:${sem}`)).length;
-    B.ronda.innerHTML = `<div class="mlead mlead-row"><div><h2>Ronda del mercado</h2><p>Recorre cada barrio: 2 créditos por barrio cada semana, sin importar si subió o bajó.</p></div><span class="mpill" style="--c:#f8a43c">${hechos} de ${ks.length} revisados</span></div>
-      <div class="mgrid">${ks.map(k => {
-        const g = REG[regimen(k)], ins = claimed(`ronda:${k}:${sem}`), c = k === 'BOLSA' ? null : model.classes[k];
-        const ch = k === 'BOLSA' ? (model.total - model.hoy > 0 ? model.hoy / (model.total - model.hoy) * 100 : 0) : c.chg;
-        const nombre = k === 'BOLSA' ? 'Distrito bursátil' : { ACCIONES: 'Distrito industrial', FIBRAS: 'Distrito inmobiliario', RENTA_FIJA: 'Distrito gubernamental', BITCOIN: 'Distrito de reservas' }[k];
-        const col = k === 'BOLSA' ? '#8ab4ff' : CLS[k].color, que = { BOLSA: 'Toda tu ciudad', ACCIONES: `Acciones y ${term('ETF', 'ETFs')}`, FIBRAS: term('FIBRA', 'FIBRAs'), RENTA_FIJA: `${term('CETE', 'CETES')} y ${term('Udibono', 'Udibonos')}`, BITCOIN: 'Bitcoin y cripto' }[k];
-        const its = k === 'BOLSA' ? model.items.filter(i => i.valor > 0 && i.key !== 'RENTA_FIJA').sort((a, b) => b.cambio_dia - a.cambio_dia) : c.items.filter(i => i.valor > 0);
-        const body = k === 'BOLSA' ? (its.length ? `<div class="mrow"><span>Mejor del día</span><b>${esc(its[0].activo)} <span class="pos">${pc(its[0].cambio_dia, 2)}</span></b></div><div class="mrow"><span>Peor del día</span><b>${esc(its[its.length - 1].activo)} <span class="neg">${pc(its[its.length - 1].cambio_dia, 2)}</span></b></div>` : '')
-          : its.length ? its.map(i => `<div class="mrow"><span>${esc(i.activo)}</span><b>${k === 'RENTA_FIJA' ? `<span class="muted">${num(i.tasa, rateOf(i))}% anual</span>` : `<span class="${i.cambio_dia >= 0 ? 'pos' : 'neg'}">${pc(i.cambio_dia, 2)}</span>`} · ${money(i.valor)}</b></div>`).join('') : '<p class="foot">Terreno baldío: todavía no inviertes en este barrio.</p>';
-        return `<article class="mcard" style="--c:${col}"><div class="mrow-top"><span class="mbadge big">${ico(k)}</span><button type="button" class="msw" role="switch" aria-checked="${ins}" ${ins ? 'disabled' : `data-ronda="${k}"`} aria-label="${ins ? 'Revisado esta semana' : 'Revisar ' + nombre + ', 2 créditos'}"><i></i></button></div>
-          <h3>${nombre}</h3><div class="mrow"><span class="muted">${que}</span><b class="${k === 'RENTA_FIJA' ? '' : ch >= 0 ? 'pos' : 'neg'}" style="font-size:18px">${k === 'RENTA_FIJA' ? 'intereses' : pc(ch, 2)}</b></div>
-          <span class="mpill" style="--c:${g[1]}">${g[2]} ${g[0]}</span>${ins ? body : '<p class="foot">Activa el interruptor para revisarlo esta semana (+2).</p>'}</article>`;
-      }).join('')}</div>`;
-  }
-
   // ---------- Plano ----------
   function rPlano() {
     const w = lunes(), hecho = claimed('plano:' + w);
@@ -8733,7 +8710,7 @@ window.MAREA = (() => {
     if (!has()) return {};
     const mes = mesActual(), hoy = ymd(new Date()), F = fundInfo();
     const P = {
-      fundacion: F.etapa < 3, mercado: ['BOLSA', ...ORDER].some(k => !claimed(`ronda:${k}:${lunes()}`)), plano: hasMetas() && !claimed('plano:' + lunes()),
+      fundacion: F.etapa < 3, mercado: false, plano: hasMetas() && !claimed('plano:' + lunes()),
       tesoreria: !claimed('aporte:' + mes), ingresos: false,
       ayto: !!(CE && CE.active && !CE.done) || !hasMetas(), cartas: JUEGO.gratis() > 0
     };
@@ -8814,7 +8791,7 @@ window.MAREA = (() => {
     $('mRacha').textContent = ST ? `${ST.s} ${ST.s === 1 ? 'mes' : 'meses'}` : '—';
     const n = Object.values(P).filter(Boolean).length; $('mBellN').textContent = n; $('mBellN').hidden = !n;
   }
-  const PANT = { fundacion: () => rFund(), mercado: () => { rPerf(); rRonda(); VECINOS_UI.pintar(); }, plano: () => rPlano(), tesoreria: () => rTes(), ingresos: () => rIng(), ayto: () => rAyto(), cartas: () => JUEGO.cartas(B.cartas), graf: () => { if (window.GRAF) GRAF.render(B.graf); }, simula: () => JUEGO.simula(B.simula) };
+  const PANT = { fundacion: () => rFund(), mercado: () => { rPerf(); VECINOS_UI.pintar(); }, plano: () => rPlano(), tesoreria: () => rTes(), ingresos: () => rIng(), ayto: () => rAyto(), cartas: () => JUEGO.cartas(B.cartas), graf: () => { if (window.GRAF) GRAF.render(B.graf); }, simula: () => JUEGO.simula(B.simula) };
   let elegido = !!(location.hash || '').slice(1), guiado = false;
   function render() {
     onOff();
@@ -8851,8 +8828,7 @@ window.MAREA = (() => {
     const t = e.target.closest('button, a'); if (!t) { const g = $('mGloss'); if (g && !g.hidden && !e.target.closest('#mGloss')) g.hidden = true; return; }
     const d = t.dataset;
     if (t.classList.contains('mterm')) { let g = $('mGloss'); if (!g) { g = mk('div', ''); g.id = 'mGloss'; document.body.appendChild(g); } const [ti, de] = GLOS[d.g]; g.innerHTML = `<div><b>${esc(ti)}</b><p>${esc(de)}</p></div><button type="button" class="mbtn" id="mGlossX">Entendido</button>`; g.hidden = false; $('mGlossX').onclick = () => g.hidden = true; e.preventDefault(); return; }
-    if (d.ronda) { t.setAttribute('aria-checked', 'true'); t.disabled = true; dar(`ronda:${d.ronda}:${lunes()}`); }
-    else if (d.plano) { t.disabled = true; dar('plano:' + lunes()); }
+    if (d.plano) { t.disabled = true; dar('plano:' + lunes()); }
     else if (d.calc) aCalculadora(+d.calc);
     else if (d.divtog !== undefined) { DV.abierto = !DV.abierto; rIng(); if (DV.abierto) { const q = $('divQ'); if (q && matchMedia('(hover:hover)').matches) q.focus({ preventScroll: true }); } }
     else if (d.divp) { DV.p += +d.divp; const h = $('divHist'); if (h) { h.innerHTML = divHistHtml(); const top = h.closest('.mdivh').getBoundingClientRect().top; if (top < 0) window.scrollBy(0, top - 12); } }
@@ -8864,7 +8840,7 @@ window.MAREA = (() => {
     else if (d.reg !== undefined && t.classList.contains('mbtn')) { go('tesoreria', 'portafolio'); if (typeof GOV !== 'undefined' && GOV.openTesoreria) GOV.openTesoreria(); }
   });
   $('mBell').onclick = () => {
-    const P = pendientes(), T = { fundacion: 'Sigue fundando tu ciudad', mercado: 'Recorre los barrios de esta semana (2 por barrio)', plano: 'Revisa el Plano de esta semana (+10)', tesoreria: 'Registra tu aportación del mes (+100 y bono de racha)', cartas: 'Tienes sobres de bienvenida gratis', infra: 'Ya te alcanza para una obra nueva', ayto: hasMetas() ? 'Deja todos los barrios en su banda para la ceremonia (+80)' : 'Define tus metas' };
+    const P = pendientes(), T = { fundacion: 'Sigue fundando tu ciudad', plano: 'Revisa el Plano de esta semana (+10)', tesoreria: 'Registra tu aportación del mes (+100 y bono de racha)', cartas: 'Tienes sobres de bienvenida gratis', infra: 'Ya te alcanza para una obra nueva', ayto: hasMetas() ? 'Deja todos los barrios en su banda para la ceremonia (+80)' : 'Define tus metas' };
     const L = Object.keys(T).filter(k => P[k]);
     modal(`<div class="mmhead"><div><h2>Pendientes</h2><small>Lo que te da créditos ahora</small></div><button type="button" class="mbtn" data-close>Cerrar</button></div>${L.length ? L.map(k => `<button type="button" class="mbtn mpend" data-go="${k}">${ico(k)}<span>${T[k]}</span></button>`).join('') : '<p>Todo al día.</p>'}`);
     $('mModal').querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', cerrar));
@@ -8873,7 +8849,7 @@ window.MAREA = (() => {
     ['Tu ciudad es tu dinero', 'Cada edificio es una inversión que tienes: mientras más dinero tiene, más alto es. Si empiezas de cero, construyes de lo más seguro a lo más arriesgado en la Fundación.'],
     ['Cuatro barrios y la Bolsa', `<b style="color:${CLS.ACCIONES.color}">Fábricas:</b> acciones y ${term('ETF', 'ETFs')}. <b style="color:${CLS.FIBRAS.color}">Inmuebles:</b> ${term('FIBRA', 'FIBRAs')}. <b style="color:${CLS.RENTA_FIJA.color}">Obras públicas:</b> ${term('CETE', 'CETES')} y bonos. <b style="color:${CLS.BITCOIN.color}">Oro virtual:</b> bitcoin. La Bolsa resume el día de toda tu ciudad.`],
     ['El clima es el mercado', 'Si un barrio sube se encienden sus luces; si baja, llueve; si cae fuerte, hay tormenta. Nada se destruye: las caídas son parte de invertir.'],
-    ['Ganas por constancia', 'Aporta cada mes (100 créditos y un bono por tu racha), recorre tus barrios cada semana y no vendas cuando el mercado cae. Eso te da Créditos de Marea, que se guardan en tu usuario y sirven para abrir sobres de cartas y construir obras. Que el mercado suba o baje nunca te da créditos; mantener la calma sí.']
+    ['Ganas por constancia', 'Aporta cada mes (100 créditos y un bono por tu racha), revisa tu Plano cada semana y no vendas cuando el mercado cae. Eso te da Créditos de Marea, que se guardan en tu usuario y sirven para abrir sobres de cartas y construir obras. Que el mercado suba o baje nunca te da créditos; mantener la calma sí.']
   ];
   // Solo sale sola a usuarios nuevos (sin títulos registrados) hasta que tocan "No volver a aparecer".
   // Esa decisión se guarda en el usuario (no en el dispositivo). El botón "¿Cómo se juega?" la abre cuando quieras.
